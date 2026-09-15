@@ -15,7 +15,7 @@ import {
   calculateTaxOffsetForCommunityWithAbatement,
 } from "@/utils/INCalculations";
 
-// Define the unit type priority order.
+// Define the unit type priority order for display ordering.
 const UNIT_TYPE_ORDER: Record<string, number> = {
   County: 1,
   Township: 2,
@@ -33,24 +33,24 @@ export default function ProjectForm() {
     county: "",
     project_type: "Solar",
 
-    number_of_turbines: 50,
-    land_area: 700,
-    inflation_rate: 0.025,
-    discount_rate: 0.03,
-    nameplate_capacity: 100,
-    expected_useful_life: 30,
+    number_of_turbines: 50, // Update if project assumptions change.
+    land_area: 700, // Update if project assumptions change.
+    inflation_rate: 0.025, // Update yearly.
+    discount_rate: 0.03, // Update yearly.
+    nameplate_capacity: 100, // Update if project assumptions change.
+    expected_useful_life: 30, // Update if project assumptions change.
 
-    north_land_assessed_value: 13000,
-    central_land_assessed_value: 14607,
-    south_land_assessed_value: 7699,
+    north_land_assessed_value: 13000, // Update yearly.
+    central_land_assessed_value: 14607, // Update yearly.
+    south_land_assessed_value: 7699, // Update yearly.
 
     land_assessed_value: 0,
     rp_district: "",
-    total_investment: 337500000,
-    pct_investment_udp: 0.95,
-    depreciation_floor: 0,
-    state_credit_gross_additions: 0.60,
-    real_property_assessment_ratio: 0.50,
+    total_investment: 337500000, // Update if project assumptions change.
+    pct_investment_udp: 0.95, // Check if it needs updates yearly.
+    depreciation_floor: 0, // Update if project assumptions change.
+    state_credit_gross_additions: 0.60, // Check if it needs updates yearly.
+    real_property_assessment_ratio: 0.50, // Check if it needs updates yearly.
 
     township: "",
     cityTown: "",
@@ -124,7 +124,7 @@ export default function ProjectForm() {
     const abatedAdditionalUnitRevenueYear1 = abatedProjectTaxYear1 - abatedTaxOffsetNeighborsYear1;
 
     // Map the lifetime values.
-    const discountRate = projectData.discount_rate || 0.03;
+    const discountRate = projectData.discount_rate || 0.03; // Update the fallback if the default discount rate assumption changes.
 
     // (No Abatement).
     const yearlyNetImpacts = payNoAbate?.paymentsByYear || new Array(25).fill(0);
@@ -190,7 +190,7 @@ export default function ProjectForm() {
     <div>
       <Navbar />
 
-      <div style={{ marginLeft: "1.5rem", marginTop: "2rem" }}>
+      <div className="additional-header-spacing">
         <h1 className="page-main-title">
           Indiana Wind & Solar Renewable Energy Tax Impacts Calculator
         </h1>

@@ -62,7 +62,6 @@ export default function INTaxResults({
   discountRate,
 }: INTaxResultsProps) {
 
-  // Safety feature: ensures the received rows and jurisdictions are always arrays.
   const safeRows = Array.isArray(rows) ? rows : [];
   const safeJurisdictionRows = Array.isArray(jurisdictionRows) ? jurisdictionRows : [];
 
@@ -71,7 +70,7 @@ export default function INTaxResults({
     discountRate || 
     projectData?.discount_rate || 
     (projectData as any)?.discountRate || 
-    0.03;
+    0.03; // Update if default discount rate assumptions change.
 
   // State for toggling view with or without abatement in all summary tables.
   const [abatementView, setAbatementView] = useState<"no_abatement" | "with_abatement" | null>(
@@ -99,7 +98,7 @@ export default function INTaxResults({
     return values.reduce((sum, v) => sum + v, 0);
   }
 
-  // Default.
+  // Default 10 year schedule.
   const standard10YearPayableSchedule = [0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 0.95];
 
   // Get the cash flows from INCalculations.tsx (with and without abatement).
@@ -219,10 +218,7 @@ export default function INTaxResults({
           <button
             type="button"
             onClick={() => setAbatementView("with_abatement")}
-            style={{
-              marginLeft: "10px",
-            }}
-            className="inPageButton"
+            className="inPageButton button-margin"
           >
             View With Abatement Calculations
           </button>
@@ -231,8 +227,7 @@ export default function INTaxResults({
         <button
           type="button"
           onClick={() => setAbatementView(null)}
-          style={{ marginLeft: "10px" }}
-          className="inPageButton"
+          className="inPageButton button-margin"
         >
           Hide Table
         </button>
@@ -255,14 +250,14 @@ export default function INTaxResults({
               {abatementView === "no_abatement" && (
                 <>
                   <tr>
-                    <td colSpan={4} className="rowHighlight" style={{ backgroundColor: "#ccebff"}}>
+                    <td colSpan={4} className="rowHighlight">
                       Year 1 Project Assessed Value: {formatCurrency(year1AssessedValueNoAbatement)} (No Abatement)
                     </td>
                   </tr>
 
                   {safeJurisdictionRows.map((j) => (
                     <tr key={`no-abate-${j.id}`}>
-                      <td style={{whiteSpace: "wrap"}}>
+                      <td className="wrap-table-label-text">
                         {j.name ? `${j.name} - ${j.fundName}` : ""}
                       </td>
                       <td>{formatCurrency(j.projectTaxYear1)}</td>
@@ -271,7 +266,7 @@ export default function INTaxResults({
                     </tr>
                   ))}
 
-                  <tr className="rowHighlight" style={{ fontWeight: "bold" }}>
+                  <tr className="rowHighlight">
                     <td>Total (All Units)</td>
                     <td>{formatCurrency(totalProjectTaxYear1)}</td>
                     <td>{formatCurrency(totalAddRevenueYear1)}</td>
@@ -284,7 +279,7 @@ export default function INTaxResults({
               {abatementView === "with_abatement" && hasAbatement && (
                 <>
                   <tr>
-                    <td colSpan={4} className="rowHighlight" style={{ backgroundColor: "#ccebff"}}>
+                    <td colSpan={4} className="rowHighlight">
                       Year 1 Project Assessed Value: {formatCurrency(year1AssessedValueWithAbatement)} (With Abatement)
                     </td>
                   </tr>
@@ -300,7 +295,7 @@ export default function INTaxResults({
                     </tr>
                   ))}
 
-                  <tr className="rowHighlight" style={{ fontWeight: "bold" }}>
+                  <tr className="rowHighlight">
                     <td>Total (All Units)</td>
                     <td>{formatCurrency(totalAbatedProjectTaxYear1)}</td>
                     <td>{formatCurrency(totalAbatedAddRevenueYear1)}</td>
@@ -345,7 +340,7 @@ export default function INTaxResults({
                 </tr>
               );
             })}
-            <tr className="rowHighlight" style={{ fontWeight: "bold" }}>
+            <tr className="rowHighlight">
               <td>All Jurisdictions</td>
               <td>{formatCurrency(grandGross)}</td>
               <td>{formatCurrency(grandNPV)}</td>
@@ -373,7 +368,7 @@ export default function INTaxResults({
               const flows = getEffectiveCashFlows(u);
               return (
                 <tr key={u.id}>
-                  <td style={{ whiteSpace: "wrap" }}>
+                  <td className="wrap-table-label-text">
                     {u.name ? `${u.name} - ${u.fundName}` : u.label}
                   </td>
                   {safeRows.map((_, idx) => (
@@ -429,38 +424,38 @@ export default function INTaxResults({
 
           <tbody>
             <tr>
-              <td style={{ minWidth: "100px", maxWidth: "200px" }}>
+              <td className="com-benefits-table-logo">
                 <img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway." />
               </td>
               <td>Roadway Maintenance</td>
               <td>County</td>
-              <td>~$9,790 per mile</td>
+              <td>~$9,790 per mile</td> {/* Update Yearly */}
               <td>
-                ~{Math.max(0, Math.round(countyNPV / 9790)).toLocaleString()} miles
+                ~{Math.max(0, Math.round(countyNPV / 9790)).toLocaleString()} miles {/* Update yearly */}
               </td>
             </tr>
 
             <tr>
-              <td style={{ minWidth: "100px", maxWidth: "200px" }}>
+              <td className="com-benefits-table-logo">
                 <img src="/photos-logos/fire-truck.png" alt="Vector graphic of a fire truck" />
               </td>
               <td>Fire Trucks</td>
               <td>Township</td>
-              <td>~$1,650,000 per regular fire truck</td>
+              <td>~$1,650,000 per regular fire truck</td> {/* Update Yearly */}
               <td>
-                ~{(townshipNPV / 1650000).toFixed(1)} fire truck(s)
+                ~{(townshipNPV / 1650000).toFixed(1)} fire truck(s) {/* Update Yearly */}
               </td>
             </tr>
 
             <tr>
-              <td style={{ minWidth: "100px", maxWidth: "200px" }}>
+              <td className="com-benefits-table-logo">
                 <img src="/photos-logos/teacher.png" alt="Vector graphic of a teacher" />
               </td>
               <td>Public School Teachers</td>
               <td>School District</td>
-              <td>~$101,810 per annual salary</td>
+              <td>~$101,810 per annual salary</td> {/* Update Yearly */}
               <td>
-                ~{Math.max(0, Math.round(schoolNPV / 101810)).toLocaleString()} full-time employee annual salaries
+                ~{Math.max(0, Math.round(schoolNPV / 101810)).toLocaleString()} full-time employee annual salaries {/* Update Yearly */}
               </td>
             </tr>
           </tbody>

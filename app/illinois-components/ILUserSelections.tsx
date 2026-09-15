@@ -443,8 +443,8 @@ export default function ILUserSelections({
                     <div className="infoWrapper">
                         <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                         <div className="infoBubble">
-                            Note: This calculator can only calculate revenues up to 35 years.
-                        </div>
+                            Note: This calculator can only calculate revenues up to 35 years. 
+                        </div> {/* Update if assumptions change */}
                     </div>
                 </div>
             </label>

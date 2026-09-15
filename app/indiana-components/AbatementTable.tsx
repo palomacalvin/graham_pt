@@ -18,9 +18,8 @@ export default function AbatementTable({ abatementUnits, setAbatementUnits }: Pr
     field: "personalPropertyAbatement" | "realPropertyAbatement",
     inputValue: string
   ) => {
-    // Parse input percentage (e.g., 100) and convert to decimal (e.g., 1.0).
-    let parsedVal = parseFloat(inputValue);
 
+    let parsedVal = parseFloat(inputValue);
     if (isNaN(parsedVal)) {
       parsedVal = 0;
     }

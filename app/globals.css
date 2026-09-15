@@ -156,7 +156,6 @@ h3 {
   border: 1px solid #ccc;
   padding: 8px 12px;
   font-family: Arial, Helvetica, sans-serif;
-
 }
 
 .basicTable th {
@@ -165,6 +164,14 @@ h3 {
   text-align: left;
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* .basicTableHighlight th {
+  background-color: #ccebff;
+  font-weight: bold;
+  text-align: left;
+  font-family: Arial, Helvetica, sans-serif;
+} */
+
 
 /* Table visual improvements */
 .table-container {
@@ -226,25 +233,25 @@ label {
 }
 
 .rowHighlight {
-  background-color: #ccebff;
+  background-color: #ccebff !important;
   font-weight: bold;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .rowHighlight td {
-  background-color: #ccebff;
+  background-color: #ccebff !important;
   font-weight: bold;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .rowBold {
-  font-weight: bold;
+  font-weight: bold !important;
   font-family: Arial, Helvetica, sans-serif;
 
 }
 
 .rowBold td {
-  font-weight: bold;
+  font-weight: bold !important;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -705,4 +712,12 @@ h2.contact {
   max-width: 40vh; 
   height: auto; 
   padding: 2rem;
+}
+
+.inPageButton.button-margin {
+  margin-left: 10px;
+}
+
+.wrap-table-label-text {
+  white-space: wrap;
 }

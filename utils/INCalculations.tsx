@@ -154,7 +154,6 @@ export function isDebtOrReferendumFund(fundName: string): boolean {
   );
 }
 
-
 // Main function to calculate new tax rates.
 export function calculateNewTaxRates(
   projectData: ProjectData,

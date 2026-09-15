@@ -15,7 +15,7 @@ interface Props {
     onSelectCounty?: (county: County | null) => void;
 }
 
-const MAX_USEFUL_LIFE = 35;
+const MAX_USEFUL_LIFE = 35; // Update if project assumptions change.
 
 export default function INUserSelections({
   projectData,
@@ -30,8 +30,8 @@ export default function INUserSelections({
 
     // Default details.
     const DEFAULT_PROJECT_DETAILS = {
-      inflation_rate: 0.029, 
-      discount_rate: 0.03,
+      inflation_rate: 0.029, // Update yearly.
+      discount_rate: 0.03, // Update yearly.
       auto_calculate_costs: true,
     };
 
@@ -55,13 +55,13 @@ export default function INUserSelections({
 
         switch (county.rp_district.trim()) {
         case "North":
-            return projectData.north_land_assessed_value ?? 13000;
+            return projectData.north_land_assessed_value ?? 13000; // Update yearly.
         case "Central":
-            return projectData.central_land_assessed_value ?? 14607;
+            return projectData.central_land_assessed_value ?? 14607; // Update yearly.
         case "South":
-            return projectData.south_land_assessed_value ?? 7699;
+            return projectData.south_land_assessed_value ?? 7699; // Update yearly.
         default:
-            return projectData.central_land_assessed_value ?? 14607;
+            return projectData.central_land_assessed_value ?? 14607; // Update yearly.
         }
     },
     [
@@ -92,7 +92,7 @@ export default function INUserSelections({
 
         setProjectData(prev => ({
             ...prev,
-            land_area: prev.number_of_turbines * 1
+            land_area: prev.number_of_turbines * 1 // Update multiplier if project assumptions change.
         }));
     }, [projectData.number_of_turbines, projectData.project_type, userEditedAcreage]);
 
@@ -102,7 +102,7 @@ export default function INUserSelections({
 
         setProjectData(prev => ({
             ...prev,
-            land_area: prev.nameplate_capacity * 7
+            land_area: prev.nameplate_capacity * 7 // Update multiplier if project assumptions change.
         }));
     }, [projectData.nameplate_capacity, projectData.project_type, userEditedSolarRelation]);
 
@@ -111,16 +111,16 @@ export default function INUserSelections({
     const [abatementUnits, setAbatementUnits] = useState<AbatementUnit[]>(
         Array.from({ length: 10 }, (_, i) => ({
             year: i + 1,
-            personalPropertyAbatement: 1.0,
-            realPropertyAbatement: 1.0,
+            personalPropertyAbatement: 1.0, // Update if defaults change.
+            realPropertyAbatement: 1.0, // Update if defaults change.
         }))
     );
 
     // Default values for abatement table (sets all values to 100%).
     const DEFAULT_ABATEMENT_UNITS: AbatementUnit[] = Array.from({ length: 10 }, (_, i) => ({
         year: i + 1,
-        personalPropertyAbatement: 1.0,
-        realPropertyAbatement: 1.0,
+        personalPropertyAbatement: 1.0, // Update if defaults change.
+        realPropertyAbatement: 1.0, // Update if defaults change.
     }));
 
     // Handles resetting the abatement table.
@@ -198,7 +198,6 @@ export default function INUserSelections({
               }));
             }}
             className="inPageButton"
-            style={{ marginBottom: "1rem" }}
           >
             Reset Assessed Value to Regional Default
           </button>
@@ -211,7 +210,7 @@ export default function INUserSelections({
           <input
             type="number"
             name="land_assessed_value"
-            value={projectData.total_investment || 337500000}
+            value={projectData.total_investment || 337500000} // Update if default project assumptions change.
             className="basicInputBox"
             placeholder="Example: $337,500,000"
           />
@@ -253,7 +252,7 @@ export default function INUserSelections({
                                 const newCapacity = Number(e.target.value);
 
                                 setProjectData(prev => {
-                                    const expectedAcreage = newCapacity * 7;
+                                    const expectedAcreage = newCapacity * 7; // Update multiplier if project assumptions change.
 
                                     return {
                                     ...prev,
@@ -282,7 +281,7 @@ export default function INUserSelections({
                         <div className="infoWrapper">
                                 <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                                 <div className="infoBubble">
-                                    For solar projects, we assume 7 fenceline acres per mega-watt.
+                                    For solar projects, we assume 7 fenceline acres per mega-watt. {/* Update text if you update the multiplier above */}
                                 </div>
                         </div>
                     </label>
@@ -308,7 +307,7 @@ export default function INUserSelections({
                             setUserEditedSolarRelation(false);
                             setProjectData(prev => ({
                             ...prev,
-                            land_area: prev.nameplate_capacity * 7
+                            land_area: prev.nameplate_capacity * 7 // Update if project default assumptions change.
                             }));
                         }}
                         className="inPageButton"
@@ -386,7 +385,7 @@ export default function INUserSelections({
                     setUserEditedAcreage(false);
                     setProjectData(prev => ({
                     ...prev,
-                    land_area: prev.number_of_turbines * 1
+                    land_area: prev.number_of_turbines * 1 // Update multiplier if project default assumptions change.
                     }));
                 }}
                 className="inPageButton"
@@ -401,9 +400,9 @@ export default function INUserSelections({
 
                     setProjectData(prev => ({
                     ...prev,
-                    nameplate_capacity: 100,
-                    number_of_turbines: 50,
-                    land_area: 50, // 1 turbine per acre
+                    nameplate_capacity: 100, // Update if project default assumptions change.
+                    number_of_turbines: 50, // Update if project default assumptions change.
+                    land_area: 50, // Update if project default assumptions change.
                     }));
                 }}
                 className="inPageButton"
@@ -443,7 +442,7 @@ export default function INUserSelections({
                             The default number (2.5%) represents the average annual inflation rate multiplier from the U.S. Bureau of 
                             Labor Statistics between 1995 and 2025. The default multiplier translates to a 2.5% average annual inflation rate. 
                             Users can override this default number and enter their own estimated average annual inflation rate multiplier if they prefer.
-                        </div>
+                        </div> {/* Update text yearly to match inflation rate */}
                     </div>
                 </div>
             </label>
@@ -472,7 +471,7 @@ export default function INUserSelections({
                             href="https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.85-3273-38.pdf">FEMP guidelines for analyzing renewable energy projects for federal agencies</a>.
                             Users can override this default rate and enter their own estimated 
                             discount rate if they prefer.
-                        </div>
+                        </div> {/* Update yearly to match discount rate */}
                     </div>
                 </div>
             </label>
@@ -497,7 +496,7 @@ export default function INUserSelections({
                         step="1"
                         min={1}
                         max={MAX_USEFUL_LIFE}
-                        value={projectData.expected_useful_life ?? 30}
+                        value={projectData.expected_useful_life ?? 30} // Update default if project assumptions change.
                     onChange={(e) => {
                         let value = parseInt(e.target.value, 10) || 1;
 
