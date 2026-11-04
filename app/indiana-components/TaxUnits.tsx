@@ -101,7 +101,7 @@ export const TaxUnits: React.FC<TaxUnitsProps> = ({
           throw new Error(json.error);
         }
 
-        // Extract the 'counties' array from the returned object.
+        // Extract the counties array from the returned object.
         const data: TaxUnitRecord[] = json.counties || [];
           setAllTaxUnits(data);
         } catch (err: any) {
@@ -330,23 +330,23 @@ export const TaxUnits: React.FC<TaxUnitsProps> = ({
           <label className="label">
             Your Selected County
           </label>
-          <div className="basicInputBox" style={{marginLeft: 0, marginRight: 0}}>
+          <div className="input-box-list-item">
             {activeCountyName ? (
               activeCountyName
             ) : (
-              <span style={{ color: "#7a7a7a" }}>
+              <div className="placeholder-text">
                 Please select a county above.
-              </span>
+              </div>
             )}
           </div>
         </div>
 
         <div>
           <label className="label">
-            Township <span style={{ color: "#d61b15", fontStyle: "italic", fontSize: "0.85rem"}}>(Required)</span>
+            Township <span className="required">(Required)</span>
           </label>
           <select
-            className="full-width-dropdown" style={{ marginLeft: "0", marginRight: "0"}}
+            className="full-width-dropdown full-width-dropdown-alt-margins" 
             value={selectedTownship}
             onChange={handleTownshipChange}
             disabled={!activeCountyName || loading}

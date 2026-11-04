@@ -17,7 +17,7 @@ export default function ILHome() {
       <Navbar />
 
       <main className="landing-container">
-        
+
         <div className="intro-header-block intro-header-block-text" >
           <h1 className="page-main-title">Illinois</h1>
           <img

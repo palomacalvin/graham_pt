@@ -124,7 +124,7 @@ h3 {
   padding: 0.5rem;
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
-  margin-right: 0.5rem;
+  margin-right: 0rem;
   margin-left: 0.5rem;
 }
 
@@ -276,6 +276,11 @@ label {
   padding-left: 0.45rem;
 }
 
+.optional {
+  color: #7a7a7a;
+  font-style: italic;
+  font-size: 0.85rem;
+}
 
 .inputWithInfo {
   display: flex;
@@ -662,6 +667,11 @@ h2.contact {
   cursor: not-allowed;
 }
 
+.full-width-dropdown-alt-margins {
+  margin-left: 0;
+  margin-right: 0;
+}
+
 
 /* Checkbox section */
 .full-width-check {
@@ -721,3 +731,18 @@ h2.contact {
 .wrap-table-label-text {
   white-space: wrap;
 }
+
+div.placeholder-text {
+  color: #7a7a7a !important;
+}
+
+.input-box-list-item {
+  border: 1px, solid, #231f20;
+  border-radius: 4px;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  margin-right: 0rem;
+  margin-left: 0rem;
+}
+

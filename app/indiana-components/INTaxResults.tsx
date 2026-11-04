@@ -211,7 +211,7 @@ export default function INTaxResults({
           onClick={() => setAbatementView("no_abatement")}
           className="inPageButton"
         >
-          View No Abatement Calculations
+          View Calculations Without Abatement
         </button>
 
         {hasAbatement && (
@@ -220,7 +220,7 @@ export default function INTaxResults({
             onClick={() => setAbatementView("with_abatement")}
             className="inPageButton button-margin"
           >
-            View With Abatement Calculations
+            View Calculations With Abatement
           </button>
         )}
 
@@ -429,33 +429,33 @@ export default function INTaxResults({
               </td>
               <td>Roadway Maintenance</td>
               <td>County</td>
-              <td>~$9,790 per mile</td> {/* Update Yearly */}
+              <td>~$10,123 per mile</td> {/* Update Yearly */}
               <td>
-                ~{Math.max(0, Math.round(countyNPV / 9790)).toLocaleString()} miles {/* Update yearly */}
+                ~{Math.max(0, Math.round(countyNPV / 10123)).toLocaleString()} miles {/* Update yearly */}
               </td>
             </tr>
 
             <tr>
               <td className="com-benefits-table-logo">
-                <img src="/photos-logos/fire-truck.png" alt="Vector graphic of a fire truck" />
+                <img src="/photos-logos/firefighter.png" alt="Vector graphic of a firefighter" />
               </td>
-              <td>Fire Trucks</td>
+              <td>Firefighters</td>
               <td>Township</td>
-              <td>~$1,650,000 per regular fire truck</td> {/* Update Yearly */}
+              <td>~$77,615 per annual salary</td> {/* Update Yearly */}
               <td>
-                ~{(townshipNPV / 1650000).toFixed(1)} fire truck(s) {/* Update Yearly */}
+                ~{(townshipNPV / 77615).toFixed(1)} FTE annual salaries {/* Update Yearly */}
               </td>
             </tr>
 
             <tr>
               <td className="com-benefits-table-logo">
-                <img src="/photos-logos/teacher.png" alt="Vector graphic of a teacher" />
+                <img src="/photos-logos/fire-truck.png" alt="Vector graphic of a firetruck" />
               </td>
-              <td>Public School Teachers</td>
-              <td>School District</td>
-              <td>~$101,810 per annual salary</td> {/* Update Yearly */}
+              <td>Firetrucks</td>
+              <td>Township</td>
+              <td>~$1,540,000 per unit</td> {/* Update Yearly */}
               <td>
-                ~{Math.max(0, Math.round(schoolNPV / 101810)).toLocaleString()} full-time employee annual salaries {/* Update Yearly */}
+                ~{Math.max(0, Math.round(townshipNPV / 1540000)).toLocaleString()} truck(s) {/* Update Yearly */}
               </td>
             </tr>
           </tbody>
