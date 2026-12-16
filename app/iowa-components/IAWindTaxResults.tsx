@@ -26,16 +26,15 @@ export default function IAWindTaxResults({
     }, 0);
   }
 
-  // Helper functions.
   const formatCurrency = (value: any) => {
     if (value === "N/A" || value === undefined || value === null) return "N/A";
-    
+
     const parsed = typeof value === "string" ? parseFloat(value) : Number(value);
     if (isNaN(parsed)) return "$0";
 
     const rounded = Math.round(parsed);
     if (rounded === 0) return "$0";
-    
+
     return rounded < 0 
       ? `($${Math.abs(rounded).toLocaleString()})` 
       : `$${rounded.toLocaleString()}`;
@@ -51,34 +50,31 @@ export default function IAWindTaxResults({
   const { millageRows } = calcResults;
 
   // Assign the discount and inflation rates.
-  const rawInflation = Number(projectData.inflation_rate ?? 2.5);
-  const inflationRate = rawInflation > 0.5 ? rawInflation / 100 : rawInflation;
+  const rawInflation = Number(projectData.inflation_rate ?? 2.5); // Update fallback value yearly as inflation rate changes.
+  const inflationRate = rawInflation > 0.5 ? rawInflation / 100 : rawInflation; 
 
-  const rawDiscount = Number(projectData.discount_rate ?? 6.0);
+  const rawDiscount = Number(projectData.discount_rate ?? 6.0); // Update fallback value yearly as discount rate changes.
   const discountRate = rawDiscount > 0.5 ? rawDiscount / 100 : rawDiscount;
 
   // Track project lifespan properties.
-  const lifespanYears = Number(projectData.expected_useful_life || 30);
+  const lifespanYears = Number(projectData.expected_useful_life || 30); // Update fallback value if project assumptions change.
   const startYear: number = new Date().getFullYear();
   const timelineYears = Array.from({ length: lifespanYears }, (_, idx) => startYear + idx);
 
-  // Parse TIF Variables
+  // Parse TIF Variables.
   const isTif = projectData.is_project_tif?.toLowerCase() === "yes";
   const tifReductionPercent = Number(projectData.tif_percentage || 0) / 100;
 
   // Reconstruct Taxable Valuation multipliers.
-  const multipliers = [0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30];
-
+  const multipliers = [0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30]; // Update if values change.
 
   const costPerMW = projectData.use_estimated_wind_net_acquisition_cost === "no" 
     ? Number(projectData.wind_net_acquisition_cost || 0)
-    : 1000000;
+    : 1000000; // Update fallback value if defaults change.
+
   const capacityMW = Number(projectData.nameplate_capacity || 0);
   const netAcquisitionCost = costPerMW * capacityMW;
-
   const totalMillageRate = millageRows.reduce((sum: number, r: any) => sum + r.mills, 0);
-
-  // const tifEffectiveMillage = totalMillageRate;
 
   // Create jurisdictional datasets over the lifespan of the project.
   const baseJurisdictionsData = millageRows.map((m: any) => {
@@ -89,18 +85,19 @@ export default function IAWindTaxResults({
       const multiplier = idx < multipliers.length ? multipliers[idx] : 0.30;
       const baseProjectTax = (netAcquisitionCost * multiplier) * (m.mills / 1000);
 
-      // If TIF is active, this unit only receives its remaining portion
+      // If TIF is active, this unit only receives its remaining portion.
       const projectTaxThisYear = isTif 
         ? baseProjectTax * (1 - tifReductionPercent) 
         : baseProjectTax;
 
       const inflationMultiplier = Math.pow(1 + inflationRate, idx);
       const baselineFarmlandTaxThisYear = baselineFarmlandTaxYear1 * inflationMultiplier;
-      
+
       const netImpact = projectTaxThisYear - baselineFarmlandTaxThisYear;
       return isNaN(netImpact) ? 0 : netImpact;
     });
 
+    // Calculate the lifetime gross and NPV values.
     const grossLifetime = yearlyNetImpacts.reduce((sum, v) => sum + v, 0);
     const npvLifetime = calculateNPV(discountRate, yearlyNetImpacts);
 
@@ -154,7 +151,7 @@ export default function IAWindTaxResults({
     fullLifetimeData.push(tifRow);
   }
 
-  // Aggregated Totals across columns
+  // Aggregated totals across columns.
   const totalProjectYear1 = fullLifetimeData.reduce((sum, r) => sum + r.year1ProjectTax, 0);
   const totalFarmlandYear1 = fullLifetimeData.reduce((sum, r) => sum + r.previousRevenue, 0);
   const totalNetYear1 = totalProjectYear1 - totalFarmlandYear1;
@@ -299,7 +296,7 @@ export default function IAWindTaxResults({
                 return <td key={idx}>{formatCurrency(yearTotal)}</td>;
               })}
             </tr>
-            
+
           <tr className="rowHighlight">
             <td colSpan={3}>Gross Over the Life of the Project (Total Dollar Value)</td>
             <td colSpan={projectData.expected_useful_life}>{formatCurrency(grandGross)}</td>
@@ -330,29 +327,27 @@ export default function IAWindTaxResults({
 
           <tbody>
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
                   <td>Roadway Maintenance</td>
                   <td>County</td>
-                  <td>~$13,362 per mile</td>
-                  <td>
-                      ~{Math.round((combinedCountyNPV) / 13362)} miles
-                  </td>
+                  <td>~$13,362 per mile</td> {/* Update yearly. */}
+                  <td>~{Math.round((combinedCountyNPV) / 13362)} miles</td> {/* Update yearly. */}
               </tr>
 
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a firefighter"></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a firefighter"></img></td>
                   <td>Fire Trucks</td>
                   <td>County</td>
-                  <td>~$1,400,000 per regular fire truck</td>
-                  <td>~{Math.round((combinedCountyNPV) / 1400000)} fire truck(s)</td>
+                  <td>~$1,400,000 per regular fire truck</td> {/* Update yearly. */}
+                  <td>~{Math.round((combinedCountyNPV) / 1400000)} fire truck(s)</td> {/* Update yearly. */}
               </tr>
 
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/teacher.png" alt="Vector graphic of a fire truck"></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/teacher.png" alt="Vector graphic of a fire truck"></img></td>
                   <td>Public School Teachers</td>
                   <td>School District</td>
-                  <td>~$83,615 per annual salary</td>
-                  <td>~{Math.round((schoolNPV) / 83615)} full-time employee annual salaries</td>
+                  <td>~$83,615 per annual salary</td> {/* Update yearly. */}
+                  <td>~{Math.round((schoolNPV) / 83615)} full-time employee annual salaries</td> {/* Update yearly. */}
               </tr>
           </tbody>
       </table>

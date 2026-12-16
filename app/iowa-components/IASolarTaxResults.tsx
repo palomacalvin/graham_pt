@@ -26,7 +26,6 @@ export default function IASolarTaxResults({
     }, 0);
   }
 
-  // Helper functions.
   const formatCurrency = (value: number) => {
     const rounded = Math.round(value);
       if (rounded === 0) return "$0";
@@ -45,32 +44,27 @@ export default function IASolarTaxResults({
   const { taxRevenueRows, millageRows } = calcResults;
 
   // Assign the discount and inflation rates.
-  const rawInflation = Number(projectData.inflation_rate ?? 2.5);
+  const rawInflation = Number(projectData.inflation_rate ?? 2.5); // Update fallback value yearly as inflation rate changes.
   const inflationRate = rawInflation > 0.5 ? rawInflation / 100 : rawInflation;
 
-  const rawDiscount = Number(projectData.discount_rate ?? 3.0);
+  const rawDiscount = Number(projectData.discount_rate ?? 3.0); // Update fallback value as discount rate changes.
   const discountRate = rawDiscount > 0.5 ? rawDiscount / 100 : rawDiscount;
 
   // Track project lifespan properties.
-  const lifespanYears = Number(projectData.expected_useful_life || 30);
+  const lifespanYears = Number(projectData.expected_useful_life || 30); // Update fallback value if project assumptions change.
   const startYear: number = new Date().getFullYear();
   const timelineYears = Array.from({ length: lifespanYears }, (_, idx) => startYear + idx);
 
-
-
-
-
-
   // Create jurisdictional datasets over the lifespan of the project.
   const fullLifetimeData = taxRevenueRows.map((u: any) => {
-  
+
     let matchedPreviousRevenue = u.previousRevenue;
 
     if (matchedPreviousRevenue === undefined || matchedPreviousRevenue === null) {
       let matchingMillage = millageRows.find(
         (m: any) => m.jurisdiction?.toLowerCase().trim() === u.jurisdiction?.toLowerCase().trim()
       );
-      
+
       if (!matchingMillage && u.jurisdiction?.toLowerCase().includes("county")) {
         matchingMillage = millageRows.find((m: any) => m.jurisdiction?.toLowerCase().includes("county"));
       }
@@ -79,7 +73,6 @@ export default function IASolarTaxResults({
     }
 
     const previousRevenueBase = Number(matchedPreviousRevenue ?? 0);
-  
     const yearlyNetImpacts = Array.from({ length: lifespanYears }, (_, idx) => {
     const inflationMultiplier = Math.pow(1 + inflationRate, idx);
     const projectTaxThisYear = Number(u.total || 0);
@@ -88,6 +81,7 @@ export default function IASolarTaxResults({
       return projectTaxThisYear - baselineFarmlandTaxThisYear;
     });
 
+    // Sum the gross lifetime value and generate the lifetime NPV value.
     const grossLifetime = yearlyNetImpacts.reduce((sum, v) => sum + v, 0);
     const npvLifetime = calculateNPV(discountRate, yearlyNetImpacts);
 
@@ -100,7 +94,7 @@ export default function IASolarTaxResults({
     };
   });
 
-  // Aggregated Totals across columns
+  // Aggregated totals across columns.
   const totalGenerationYear1 = fullLifetimeData.reduce((sum: number, r: any) => sum + (r.generation || 0), 0);
   const totalDeliveryYear1 = fullLifetimeData.reduce((sum: number, r: any) => sum + (r.delivery || 0), 0);
   const totalTransmissionYear1 = fullLifetimeData.reduce((sum: number, r: any) => sum + (r.transmission || 0), 0);
@@ -108,12 +102,9 @@ export default function IASolarTaxResults({
   const totalFarmlandYear1 = fullLifetimeData.reduce((sum: number, r: any) => sum + (r.previousRevenue || 0), 0);
   const totalNetYear1 = totalProjectYear1 - totalFarmlandYear1;
 
+  // Generate final gross and NPV values.
   const grandGross = fullLifetimeData.reduce((sum: number, r: any) => sum + r.grossLifetime, 0);
   const grandNPV = fullLifetimeData.reduce((sum: number, r: any) => sum + r.npvLifetime, 0);
-
-  const combinedCountyGross = fullLifetimeData
-    .filter((f: any) => f.jurisdiction.toLowerCase().includes("county"))
-    .reduce((sum, r) => sum + r.grossLifetime, 0);
 
   const combinedCountyNPV = fullLifetimeData
     .filter((f: any) => f.jurisdiction.toLowerCase().includes("county"))
@@ -276,29 +267,27 @@ export default function IASolarTaxResults({
 
           <tbody>
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
                   <td>Roadway Maintenance</td>
                   <td>County</td>
-                  <td>~$13,362 per mile</td>
-                  <td>
-                      ~{Math.round((combinedCountyNPV) / 13362)} miles
-                  </td>
+                  <td>~$13,362 per mile</td> {/* Update yearly */}
+                  <td>~{Math.round((combinedCountyNPV) / 13362)} miles</td> {/* Update yearly */}
               </tr>
 
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a firefighter"></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a firefighter"></img></td>
                   <td>Fire Trucks</td>
                   <td>County</td>
-                  <td>~$1,400,000 per regular fire truck</td>
-                  <td>~{Math.round((combinedCountyNPV) / 1400000)} fire truck(s)</td>
+                  <td>~$1,400,000 per regular fire truck</td> {/* Update yearly */}
+                  <td>~{Math.round((combinedCountyNPV) / 1400000)} fire truck(s)</td> {/* Update yearly */}
               </tr>
 
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/teacher.png" alt="Vector graphic of a fire truck"></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/teacher.png" alt="Vector graphic of a fire truck"></img></td>
                   <td>Public School Teachers</td>
                   <td>School District</td>
-                  <td>~$83,615 per annual salary</td>
-                  <td>~{Math.round((schoolNPV) / 83615)} full-time employee annual salaries</td>
+                  <td>~$83,615 per annual salary</td> {/* Update yearly */}
+                  <td>~{Math.round((schoolNPV) / 83615)} full-time employee annual salaries</td> {/* Update yearly */}
               </tr>
           </tbody>
       </table>

@@ -6,7 +6,6 @@ import { useState } from "react";
 import { useEffect } from "react";
 import AllFieldsRequired from "@/components/AllFieldsRequired";
 
-
 interface Props {
     projectData: ProjectData;
     handleChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
@@ -31,8 +30,7 @@ interface CityData {
     capital_improve: number;
 }
 
-const MAX_USEFUL_LIFE = 35;
-
+const MAX_USEFUL_LIFE = 35; // Update if max useful life changes.
 
 export default function IASolarUserSelections({
   projectData,
@@ -46,8 +44,8 @@ export default function IASolarUserSelections({
 
     // Default details.
     const DEFAULT_PROJECT_DETAILS = {
-      inflation_rate: 0.025, 
-      discount_rate: 0.03,
+      inflation_rate: 0.025, // Update yearly.
+      discount_rate: 0.03, // Update yearly.
       auto_calculate_costs: true,
     };
 
@@ -94,11 +92,11 @@ export default function IASolarUserSelections({
 
         setProjectData(prev => ({
             ...prev,
-            land_area: prev.nameplate_capacity * 7
+            land_area: prev.nameplate_capacity * 7 // Update multiplier if defaults change.
         }));
     }, [projectData.nameplate_capacity, userEditedSolarRelation]);
 
-    // Handle selection changes in the utility dropdown
+    // Handle selection changes in the dropdown.
     const handleUtilityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const selectedName = e.target.value;
         const selectedUtility = utilities.find(u => u.name_of_utility === selectedName);
@@ -125,7 +123,7 @@ export default function IASolarUserSelections({
         fetchCities();
     }, []);
 
-    // Update filtered cities whenever the county changes
+    // Update filtered cities whenever the county changes.
     useEffect(() => {
         if (projectData.county_name) {
             const filtered = allCities.filter(
@@ -185,7 +183,7 @@ export default function IASolarUserSelections({
                             const newCapacity = Number(e.target.value);
 
                             setProjectData(prev => {
-                                const expectedAcreage = newCapacity * 7;
+                                const expectedAcreage = newCapacity * 7 // Update multiplier if defaults change.
 
                                 return {
                                 ...prev,
@@ -215,7 +213,7 @@ export default function IASolarUserSelections({
                                 <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                                 <div className="infoBubble">
                                     For solar projects, we assume 7 fenceline acres per mega-watt.
-                                </div>
+                                </div> {/* Update text only if you update the multipliers above */}
                         </div>
                     </label>
 
@@ -243,7 +241,7 @@ export default function IASolarUserSelections({
                             setUserEditedSolarRelation(false);
                             setProjectData(prev => ({
                             ...prev,
-                            land_area: prev.nameplate_capacity * 7
+                            land_area: prev.nameplate_capacity * 7 // Update multiplier if defaults change.
                             }));
                         }}
                         className="inPageButton"
@@ -287,7 +285,7 @@ export default function IASolarUserSelections({
                         The default multiplier translates to a 2.5% average annual inflation rate. 
                         Users can override this default number and enter their own estimated 
                         average annual inflation rate multiplier if they prefer.
-                    </div>
+                    </div> {/* Update the text if the inflation rate changes */}
                 </div>
             </div>
         </label>
@@ -298,7 +296,7 @@ export default function IASolarUserSelections({
                 <input
                     type="number"
                     step="0.01"
-                    value={projectData.discount_rate * 100} // Display as 3%
+                    value={projectData.discount_rate * 100} // Display as 3%.
                     onChange={(e) =>
                     setProjectData((prev) => ({
                         ...prev,
@@ -317,7 +315,7 @@ export default function IASolarUserSelections({
                         href="https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.85-3273-38.pdf">FEMP guidelines for analyzing renewable energy projects for federal agencies</a>.
                         Users can override this default rate and enter their own estimated 
                         discount rate if they prefer.
-                    </div>
+                    </div> {/* Update the text if the default rate changes */}
                 </div>
             </div>
             </label>
@@ -344,7 +342,7 @@ export default function IASolarUserSelections({
                         step="1"
                         min={1}
                         max={MAX_USEFUL_LIFE}
-                        value={projectData.expected_useful_life ?? 30}
+                        value={projectData.expected_useful_life ?? 30} // Update expected useful life value.
                     onChange={(e) => {
                         let value = parseInt(e.target.value, 10) || 1;
 
@@ -363,7 +361,7 @@ export default function IASolarUserSelections({
                         <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                         <div className="infoBubble">
                             Note: This calculator can only calculate revenues up to 35 years.
-                        </div>
+                        </div> {/* Update if the max project lifespan changes */}
                     </div>
                 </div>
             </label>
@@ -399,7 +397,7 @@ export default function IASolarUserSelections({
                         value={projectData.city_name || ""}
                         onChange={(e) => {
                             const selectedCity = filteredCities.find(c => c.city_name === e.target.value);
-                            
+
                             // Sum all components for the fallback rate
                             const totalCityRate = selectedCity 
                                 ? (selectedCity.regular_without_ag + 

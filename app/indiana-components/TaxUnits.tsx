@@ -72,7 +72,7 @@ export const TaxUnits: React.FC<TaxUnitsProps> = ({
     if (prevCountyRef.current !== activeCountyName) {
       prevCountyRef.current = activeCountyName;
 
-      // Reset selections when changes are made.
+      // Resets selections when changes are made.
       setSelectedTownship("");
       setSelectedCityTown("");
       setSelectedSchool("");
@@ -362,7 +362,7 @@ export const TaxUnits: React.FC<TaxUnitsProps> = ({
 
         <div>
           <label className="label">
-            City / Town <span style={{ color: "#7a7a7a", fontStyle: "italic", fontSize: "0.85rem"}}>(Optional)</span>
+            City / Town <span className="optional">(Optional)</span>
           </label>
           <select
             className="full-width-dropdown"
@@ -381,7 +381,7 @@ export const TaxUnits: React.FC<TaxUnitsProps> = ({
 
         <div>
           <label className="label">
-            School District <span style={{ color: "#7a7a7a", fontStyle: "italic", fontSize: "0.85rem"}}>(Optional)</span>
+            School District <span className="optional">(Optional)</span>
           </label>
           <select
             className="full-width-dropdown"
@@ -403,10 +403,10 @@ export const TaxUnits: React.FC<TaxUnitsProps> = ({
         <div className="input-grid">
           <div className="full-width-check">
             <h4 className="label" style={{marginBottom: "0.5rem", marginLeft: "0.5rem" }}>
-              Library Districts <span style={{ color: "#7a7a7a", fontStyle: "italic", fontSize: "0.85rem"}}>(Select all applicable units)</span>
+              Library Districts <span className="optional">(Select all applicable units)</span>
             </h4>
             {availableLibraries.length === 0 ? (
-              <p style={{ color: "#7a7a7a", fontStyle: "italic", fontSize: "0.85rem"}}>No libraries available for the selected county/township.</p>
+              <p className="optional">No libraries available for the selected county/township.</p>
             ) : (
               <div className="">
                 {availableLibraries.map((lib) => (
@@ -426,10 +426,10 @@ export const TaxUnits: React.FC<TaxUnitsProps> = ({
 
             <div className="full-width-check">
             <h4 className="label">
-              Special Districts <span style={{ color: "#7a7a7a", fontStyle: "italic", fontSize: "0.85rem"}}>(Select all applicable units)</span>
+              Special Districts <span className="optional">(Select all applicable units)</span>
             </h4>
             {availableSpecialUnits.length === 0 ? (
-              <p style={{ color: "#7a7a7a", fontStyle: "italic", fontSize: "0.85rem"}}>No special districts available for this selection.</p>
+              <p className="optional">No special districts available for this selection.</p>
             ) : (
               <div className="">
                 {availableSpecialUnits.map((sp) => (
@@ -471,7 +471,7 @@ export const TaxUnits: React.FC<TaxUnitsProps> = ({
               <tbody>
                 {groupedUnits.length === 0 ? (
                   <tr>
-                    <td colSpan={5} style={{ color: "#7a7a7a", fontStyle: "italic", fontSize: "0.85rem" }}>
+                    <td colSpan={5} className="optional">
                       No active tax units match the selected criteria.
                     </td>
                   </tr>

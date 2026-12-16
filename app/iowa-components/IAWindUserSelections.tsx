@@ -31,8 +31,7 @@ interface CityData {
     capital_improve: number;
 }
 
-const MAX_USEFUL_LIFE = 35;
-
+const MAX_USEFUL_LIFE = 35; // Update if the maximum useful life changes.
 
 export default function IAWindUserSelections({
   projectData,

@@ -453,7 +453,7 @@ export default function INUserSelections({
                     <input
                         type="number"
                         step="0.01"
-                        value={projectData.discount_rate * 100} // Display as 3%
+                        value={projectData.discount_rate * 100} // Display as 3%.
                         onChange={(e) =>
                         setProjectData((prev) => ({
                             ...prev,
@@ -515,7 +515,7 @@ export default function INUserSelections({
                         <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                         <div className="infoBubble">
                             Note: This calculator can only calculate revenues up to 35 years.
-                        </div>
+                        </div> {/* Update if default assumptions change */}
                     </div>
                 </div>
             </label>
@@ -546,7 +546,7 @@ export default function INUserSelections({
                 type="button"
                 onClick={handleResetAbatement}
                 className="inPageButton"
-                style={{ marginTop: "1rem" }}
+                style={{marginTop: "1rem"}}
                 >
                 Reset Abatement Schedule to Default
             </button>
