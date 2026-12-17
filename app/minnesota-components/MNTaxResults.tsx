@@ -58,7 +58,6 @@ export function calculateNPV(rate: number, cashFlows: number[]): number {
   return firstYear + discounted;
 }
 
-
 export default function TaxResults({ totalProductionRevenue, realPropertyTaxRevenue, formerRealPropertyTaxRevenue,
   cityRealPropertyTaxRevenue, formerCityRealPropertyTaxRevenue, schoolDistrictRealPropertyTaxRevenue,
   formerSchoolDistrictRealPropertyTaxRevenue, discountRate=0.03, inflationRate, expectedUsefulLife,
@@ -101,8 +100,8 @@ export default function TaxResults({ totalProductionRevenue, realPropertyTaxReve
 
   // Production revenue variable arrays.
   const productionRevenues = {
-    countyProduction: totalProductionRevenue * 0.8,
-    cityProduction: totalProductionRevenue * 0.2,
+    countyProduction: totalProductionRevenue * 0.8, // Update if project assumptions change.
+    cityProduction: totalProductionRevenue * 0.2, // Update if project assumptions change.
   }
 
   // Production revenue names for display in table.
@@ -126,12 +125,9 @@ export default function TaxResults({ totalProductionRevenue, realPropertyTaxReve
   );
 
   const schoolPerYear = [...revenueSeries.netSchool];
-
-
   const countyGrossPerYear = countyPerYear;
   const cityGrossPerYear = cityPerYear;
   const schoolGrossPerYear = schoolPerYear;
-
 
   const totalGrossPerYear = countyPerYear.map((_, i) =>
     countyPerYear[i] +
@@ -140,17 +136,17 @@ export default function TaxResults({ totalProductionRevenue, realPropertyTaxReve
   );
 
    // Gross and NPV results.
-    const grossCounty = calculateGrossTotal(countyPerYear);
-    const grossCity = calculateGrossTotal(cityPerYear);
-    const grossSchool = calculateGrossTotal(schoolPerYear);
-  
-    const npvCounty = calculateNPV(discountRate, countyPerYear);
-    const npvCity = calculateNPV(discountRate, cityPerYear);
-    const npvSchool = calculateNPV(discountRate, schoolPerYear);
-  
-    // Gross and NPV totals.
-    const grossTotal = grossCounty + grossCity + grossSchool;
-    const npvTotal = npvCounty + npvCity + npvSchool;
+  const grossCounty = calculateGrossTotal(countyPerYear);
+  const grossCity = calculateGrossTotal(cityPerYear);
+  const grossSchool = calculateGrossTotal(schoolPerYear);
+
+  const npvCounty = calculateNPV(discountRate, countyPerYear);
+  const npvCity = calculateNPV(discountRate, cityPerYear);
+  const npvSchool = calculateNPV(discountRate, schoolPerYear);
+
+  // Gross and NPV totals.
+  const grossTotal = grossCounty + grossCity + grossSchool;
+  const npvTotal = npvCounty + npvCity + npvSchool;
 
   // Creates formatting for the results, adding $ and separating commas.
   const formatCurrency = (value: number) => {
@@ -184,11 +180,11 @@ export default function TaxResults({ totalProductionRevenue, realPropertyTaxReve
         <tbody>
           <tr>
             <td>County</td>
-            <td>{formatCurrency(totalProductionRevenue * 0.8)}</td>
+            <td>{formatCurrency(totalProductionRevenue * 0.8)}</td> {/* Update if project assumptions change */}
           </tr>
           <tr>
             <td>Township</td>
-            <td>{formatCurrency(totalProductionRevenue * 0.2)}</td>
+            <td>{formatCurrency(totalProductionRevenue * 0.2)}</td> {/* Update if project assumptions change */}
           </tr>
           <tr className="rowHighlight">
             <td>Total</td>
@@ -325,7 +321,6 @@ export default function TaxResults({ totalProductionRevenue, realPropertyTaxReve
     <br></br>
 
     {/* Jurisdictional Gross & NPV Totals */}
-
     <table className="basicTable">
       <thead>
         <tr>
@@ -362,9 +357,8 @@ export default function TaxResults({ totalProductionRevenue, realPropertyTaxReve
       </tbody>
     </table>
 
-
     <br></br>
-    
+
     <section>
       <table className="basicTable">
         <thead>
@@ -418,12 +412,9 @@ export default function TaxResults({ totalProductionRevenue, realPropertyTaxReve
           </tr>
         </tbody>
       </table>
-
-
     <section>
 
     </section>
-
         <CommunityBenefitsHeader />
 
         <br></br>
@@ -439,30 +430,28 @@ export default function TaxResults({ totalProductionRevenue, realPropertyTaxReve
 
           <tbody>
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
                   <td>Roadway Maintenance</td>
                   <td>County</td>
-                  <td>~$12,492 per mile</td>
-                  <td>
-                      ~{Math.round((npvCounty) / 12492)} miles
-                  </td>
+                  <td>~$12,492 per mile</td> {/* Update yearly */}
+                  <td>~{Math.round((npvCounty) / 12492)} miles</td> {/* Update yearly */}
               </tr>
 
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a fire truck"></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a fire truck"></img></td>
                   <td>Fire Trucks</td>
                   <td>City/Township</td>
-                  <td>~$1,100,000 per unit</td>
-                  <td>~{Math.round((npvCity) / 1100000)} fire truck(s)</td>
+                  <td>~$1,100,000 per unit</td> {/* Update yearly */}
+                  <td>~{Math.round((npvCity) / 1100000)} fire truck(s)</td> {/* Update yearly */}
               </tr>
 
 
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/teacher.png" alt="Vector graphic of a firefighter"></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/teacher.png" alt="Vector graphic of a firefighter"></img></td>
                   <td>Public School Teachers</td>
                   <td>School District</td>
-                  <td>~$97,056 per annual salary</td>
-                  <td>~{Math.round((npvSchool) / 97056)} FTE (full-time employee) annual salaries</td>
+                  <td>~$97,056 per annual salary</td> {/* Update yearly */}
+                  <td>~{Math.round((npvSchool) / 97056)} FTE (full-time employee) annual salaries</td> {/* Update yearly */}
               </tr>
           </tbody>
       </table>

@@ -21,12 +21,12 @@ export default function Home() {
 
       <main className="landing-container">
 
-        <div className="intro-header-block" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div className="intro-header-block intro-header-block-text">
           <h1 className="page-main-title">Minnesota</h1>
             <img
               src="/photos-logos/EPCstacked.png"
               alt="EPC Logo"
-              style={{ maxWidth: "40vh", height: "auto", padding: "2rem" }}
+              className="epc-logo"
             />
         </div>
 
@@ -70,7 +70,7 @@ export default function Home() {
                     typically retains its agricultural classification and lower tax rate.
                     </p>
                   </li>
-                  
+
                   <li>
                     <p>
                       Production tax: Instead of paying personal property taxes on equipment, projects pay $1.20 per MWh

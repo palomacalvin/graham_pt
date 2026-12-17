@@ -30,11 +30,11 @@ export default function ProjectForm() {
     city_name: "MARSHALLTOWN",
     school_district: "MARSHALLTOWN",
 
-    land_area: 700,
-    inflation_rate: 0.025,
-    discount_rate: 0.03,
-    nameplate_capacity: 100,
-    expected_useful_life: 30,
+    land_area: 700, // Update if project defaults change.
+    inflation_rate: 0.025, // Update yearly.
+    discount_rate: 0.03, // Update yearly.
+    nameplate_capacity: 100, // Update if project defaults change.
+    expected_useful_life: 30, // Update if project assumptions change.
 
     is_located_in_city: false,
     city_rural_classification: "rural",
@@ -43,7 +43,7 @@ export default function ProjectForm() {
     use_county_avg_csr2s: "yes",
     county_avg_csr2s: 0,
 
-    proportion_electricity_sold_to_utility: 100,
+    proportion_electricity_sold_to_utility: 100, // Update if project assumptions change.
     utility_service_area: "",
     all_transmission_infrastructure_utility_owned: "",
     num_miles_4_5_to_100: 0,
@@ -51,7 +51,7 @@ export default function ProjectForm() {
     num_miles_151_to_300: 0,
     more_than_300: 0,
 
-    school_total_rate: 15.95910,
+    school_total_rate: 15.95910, // Update yearly.
 
   });
 
@@ -113,7 +113,7 @@ export default function ProjectForm() {
     <div>
       <Navbar />
 
-      <div style={{marginLeft: "1.5rem", marginTop: "2rem"}}>
+      <div className="additional-header-spacing">
           <h1 className="page-main-title">Iowa Solar Renewable Energy Tax Impacts Calculator</h1>
       </div>
 

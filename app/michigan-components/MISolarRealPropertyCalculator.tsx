@@ -21,9 +21,9 @@ export default function MISolarRealPropertyCalculator ({
     const acreage =
         projectData.project_acreage > 0
             ? projectData.project_acreage
-            : (projectData.nameplate_capacity ?? 0) * 7;
+            : (projectData.nameplate_capacity ?? 0) * 7; // Update multiplier if project assumptions change.
 
-    const pre_solar_taxable_value = acreage * 4285.7;
+    const pre_solar_taxable_value = acreage * 4285.7; // Update yearly.
 
     const DEFAULT_REAL_PROPERTY = {
         project_acreage: 0, // Triggers 7 acres per MW fallback.
@@ -47,7 +47,7 @@ export default function MISolarRealPropertyCalculator ({
 
     useEffect(() => {
 
-        const default_value = acreage * 4285.7;
+        const default_value = acreage * 4285.7; // Update yearly.
         const pre = projectData.pre_solar_taxable_value ?? default_value;
         const post = projectData.post_solar_taxable_value ?? default_value;
 
@@ -68,9 +68,9 @@ export default function MISolarRealPropertyCalculator ({
         projectData.real_property_ownership_change,
     ]);
 
-  // Recalculate post-solar taxable value based on ownership change
+  // Recalculate post-solar taxable value based on ownership change. 
   useEffect(() => {
-    const defaultPre = acreage * 4285.7;
+    const defaultPre = acreage * 4285.7; // Update yearly.
 
     const pre_solar = hasManualPreSolarValue
         ? projectData.pre_solar_taxable_value ?? defaultPre
@@ -100,20 +100,21 @@ export default function MISolarRealPropertyCalculator ({
     hasManualPostSolarValue,
 ]);
 
-  // Handle changes to post-solar value
+  // Handle changes to post-solar value.
   const handlePostSolarValueChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = parseFloat(e.target.value);
     setHasManualPostSolarValue(true);
     setProjectData((prev) => ({
-      ...prev,
-      post_solar_taxable_value: isNaN(newValue) ? 0 : Math.round(newValue),
+        ...prev,
+        post_solar_taxable_value: isNaN(newValue) ? 0 : Math.round(newValue),
     }));
-  };
+    };
 
   const handlePostSolarValueBlur = () => {
-    // Reset the flag when the user stops editing the post-solar taxable value
-    // setHasManualPostSolarValue(false);
-  };
+        // Reset the flag when the user stops editing the post-solar taxable value
+        // setHasManualPostSolarValue(false);
+        // ARCHIVED - Do not delete.
+    };
 
   const calculateMillages = (post_solar_value: number, pre_solar_value: number) => {
     let school_district_millages = 0;
@@ -141,14 +142,12 @@ export default function MISolarRealPropertyCalculator ({
     return { school_district_millages, other_millages };
   };
 
-
     const post_solar_value = hasManualPostSolarValue
         ? projectData.post_solar_taxable_value ?? pre_solar_taxable_value
         : projectData.real_property_ownership_change === "yes"
         ? pre_solar_taxable_value
         : undefined;
     const { school_district_millages, other_millages } = calculateMillages(post_solar_value ?? 0, pre_solar_taxable_value);
-
 
     return (
         <section>
@@ -185,7 +184,7 @@ export default function MISolarRealPropertyCalculator ({
                         <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                         <div className="infoBubble">
                             We assume a land acreage of 7 acres per mega-watt.
-                        </div>
+                        </div> {/* Update text if project assumptions change */}
                     </div>
                 </div>
             </label>
@@ -230,7 +229,7 @@ export default function MISolarRealPropertyCalculator ({
                             Note that the taxable value of land in Michigan is typically an adjusted assessed value
                             set by the government and is less than the true market value. We assume a 
                             hypothetical $4,285.70 / acre.
-                        </div>
+                        </div> {/* Update value in text yearly */}
                     </div>
                 </div>
             </label>

@@ -6,19 +6,17 @@ import AllFieldsRequired from "@/components/AllFieldsRequired";
 interface Props {
   projectData: ProjectData;
   handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  
 }
 
 export default function SolarFarmSection({ projectData, handleChange }: Props) 
 {
-
   // State for determining whether the user has manually overridden the land area or not.
   const [hasManualAcreage, setHasManualAcreage] = useState(false);
-  
+
   // Computes the acreage/nameplate capacity relationship.
   const acreage =
     !hasManualAcreage || projectData.landArea === undefined || projectData.landArea === null
-      ? (projectData.nameplateCapacity ?? 0) * 7
+      ? (projectData.nameplateCapacity ?? 0) * 7 // Update multiplier if project assumptions change.
       : projectData.landArea;
 
   const handleAcreageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -26,7 +24,6 @@ export default function SolarFarmSection({ projectData, handleChange }: Props)
 
     handleChange(e);
   };
-
 
   const handleResetAcreage = () => {
     setHasManualAcreage(false);
@@ -60,7 +57,7 @@ export default function SolarFarmSection({ projectData, handleChange }: Props)
 
       <label>
         Nameplate Capacity (in mega-watts):
-        <input 
+        <input
         type="number" 
         name="nameplateCapacity" 
         value={projectData.nameplateCapacity} 
@@ -87,7 +84,7 @@ export default function SolarFarmSection({ projectData, handleChange }: Props)
             />
             <div className="infoBubble">
               We assume a land acreage of 7 acres per mega-watt.
-            </div>
+            </div> {/* Update text if project assumptions change. */}
           </div>
         </div>
       </label>
@@ -103,12 +100,12 @@ export default function SolarFarmSection({ projectData, handleChange }: Props)
             <span className="warning-alert-text">
                 <strong>WARNING:</strong> Project acreage has been manually overridden.
                 Click <em>"Reset Acreage to Default"</em> to restore the 7 acres per mega-watt assumption.
-            </span>
+            </span> {/* Update text if project assumptions change. */}
           </div>
         </>
       )}
 
-      
+
       <button
           type="button"
           onClick={handleResetAcreage}

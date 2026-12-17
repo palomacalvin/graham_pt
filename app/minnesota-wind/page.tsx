@@ -21,25 +21,25 @@ export default function ProjectForm() {
     township: "",
     schoolDistrict: "",
     useCountyAvgLandValue: true,
-    userLandValue: 10000,
+    userLandValue: 10000, // Update if project defaults change.
     useEstimatedCapacityFactor: 0,
     estimatedCapacityFactor: 0,
-    expected_useful_life: 30,
+    expected_useful_life: 30, // Update if project defaults change.
     userCapacityFactor: 0,
     pilotAgreement: false,
     pilotPayment: 0,
-    inflationRate: 0.024,
-    discountRate: 0.03,
+    inflationRate: 0.024, // Update yearly.
+    discountRate: 0.03, // Check if update needed yearly.
     auto_calculate_costs: true,
     propertyClass: "Agriculture",
     agriculturalType: "Homestead",
-    nameplateCapacity: 100,
-    landArea: 700,
-    numberOfTurbines: 50,
+    nameplateCapacity: 100, // Update if project defaults change.
+    landArea: 700, // Update if project defaults change.
+    numberOfTurbines: 50, // Update if project defaults change.
     acreageUnderTurbine: 0,
-    taxRates: { homestead: 0.01, nonHomestead: 0.01, commercial: 0.01 },
-    cityTaxRates: { ag_homestead_effective_rate: 0.01, ag_non_homestead_effective_rate: 0.01, commercial_effective_rate: 0.01},
-    schoolDistrictTaxRates: { ag_homestead_effective_rate: 0.01, ag_non_homestead_effective_rate: 0.01, commercial_effective_rate: 0.01},
+    taxRates: { homestead: 0.01, nonHomestead: 0.01, commercial: 0.01 }, // Do not update.
+    cityTaxRates: { ag_homestead_effective_rate: 0.01, ag_non_homestead_effective_rate: 0.01, commercial_effective_rate: 0.01}, // Do not update.
+    schoolDistrictTaxRates: { ag_homestead_effective_rate: 0.01, ag_non_homestead_effective_rate: 0.01, commercial_effective_rate: 0.01}, // Do not update.
   });
 
   const [userEditedLandValue, setUserEditedLandValue] = useState(false);
@@ -52,7 +52,7 @@ export default function ProjectForm() {
     setShowResults(false);
   }, [projectData]);
 
-  // Handle input changes
+  // Handle input changes.
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
 
@@ -73,16 +73,16 @@ export default function ProjectForm() {
   });
 };
 
-  // Calculate production revenue
+  // Calculate production revenue.
   const productionRate = getProductionRate(projectData.nameplateCapacity);
   const annualMWh = getAnnualEnergyMWh(projectData);
   const modProdTaxRevenue = productionRate * annualMWh;
 
-  // Use pilotPayment **if the user entered any number**, otherwise use the calculated production revenue
+  // Use pilotPayment if the user entered any number, otherwise use the calculated production revenue.
   const totalProductionRevenue =
   projectData.pilotPayment != null && projectData.pilotPayment !== 0
-    ? projectData.pilotPayment // user-entered, use as-is
-    : modProdTaxRevenue / 10;  // calculated, apply scaling
+    ? projectData.pilotPayment
+    : modProdTaxRevenue / 10;
 
   const landValuePerAcre = (userEditedLandValue || countyAvgValue === 0) ? projectData.userLandValue : countyAvgValue;
 
@@ -96,7 +96,7 @@ export default function ProjectForm() {
     <div>
       <Navbar />
 
-      <div style={{ marginLeft: "1.5rem", marginTop: "2rem" }}>
+      <div className="additional-header-spacing">
           <h1 className="page-main-title">Minnesota Wind Renewable Energy Tax Impacts Calculator</h1>
       </div>
 
@@ -132,7 +132,7 @@ export default function ProjectForm() {
         {/* Wind Farm Section */}
         <br></br>
         <WindFarmSection projectData={projectData} handleChange={handleChange} setProjectData={setProjectData}/>
-        
+
         <br></br>
 
         <button

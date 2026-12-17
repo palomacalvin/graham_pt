@@ -18,7 +18,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 import Instructions from "@/components/Instructions";
 
-const MAX_USEFUL_LIFE = 35;
+const MAX_USEFUL_LIFE = 35; // Update if project assumptions change.
 
 export default function ProjectForm() {
   const [projectData, setProjectData] = useState<ProjectData>({
@@ -27,26 +27,26 @@ export default function ProjectForm() {
     schoolDistrict: "",
     approvedLandValuation: false,
     useCountyAvgLandValue: true,
-    userLandValue: 10000,
+    userLandValue: 10000, // Update if project defaults change.
     useEstimatedCapacityFactor: 0,
     solarEstimatedCapacityFactor: 0,
     userCapacityFactor: 0,
     pilotAgreement: false,
     pilotPayment: 0,
-    inflationRate: 0.024,
+    inflationRate: 0.024, // Update yearly.
     previousPropertyClass: "RuralLand",
     newPropertyClass: "Agriculture",
     newAgriculturalType: "Homestead",
-    nameplateCapacity: 100,
-    landArea: 700,
+    nameplateCapacity: 100, // Update if project defaults change.
+    landArea: 700, // Update if project defaults change.
     numberOfTurbines: 0,
     acreageUnderTurbine: 0,
-    taxRates: { homestead: 0.01, nonHomestead: 0.01, commercial: 0.01 },
-    cityTaxRates: { ag_homestead_effective_rate: 0.01, ag_non_homestead_effective_rate: 0.01, commercial_effective_rate: 0.01},
-    schoolDistrictTaxRates: { ag_homestead_effective_rate: 0.01, ag_non_homestead_effective_rate: 0.01, commercial_effective_rate: 0.01},
-    discountRate: 0.03,
+    taxRates: { homestead: 0.01, nonHomestead: 0.01, commercial: 0.01 }, // Do not update.
+    cityTaxRates: { ag_homestead_effective_rate: 0.01, ag_non_homestead_effective_rate: 0.01, commercial_effective_rate: 0.01}, // Do not update.
+    schoolDistrictTaxRates: { ag_homestead_effective_rate: 0.01, ag_non_homestead_effective_rate: 0.01, commercial_effective_rate: 0.01}, // Do not update.
+    discountRate: 0.03, // Check if update needed yearly.
     auto_calculate_costs: true,
-    expected_useful_life: 30,
+    expected_useful_life: 30, // Update if project defaults change.
   });
 
   const [userEditedLandValue, setUserEditedLandValue] = useState(false);
@@ -182,16 +182,16 @@ export default function ProjectForm() {
     e.preventDefault();
     await fetch("/api/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(projectData) });
     alert("Project saved!");
-  };
+  }; // Old code -- however, do not delete.
 
   return (
     <div>
       <Navbar />
 
-        <div style={{ marginLeft: "1.5rem", marginTop: "2rem" }}>
+        <div className="additional-header-spacing">
           <h1 className="page-main-title">Minnesota Solar Renewable Energy Tax Impacts Calculator</h1>
         </div>
-        
+
         <Instructions state="Minnesota" />
 
       <div style={{ margin: "3rem", marginTop: "0" }}>

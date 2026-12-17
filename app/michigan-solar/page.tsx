@@ -22,12 +22,12 @@ export default function MichiganSolar() {
     real_property_school_district_millages: 0,
     real_property_other_millages: 0,
 
-    nameplate_capacity: 100,
-    original_cost_pre_inverter: 90000000,
-    original_cost_post_inverter: 10000000,
-    expected_useful_life: 30,
-    inflation_multiplier: 0.027,
-    annual_discount_rate: 0.03,
+    nameplate_capacity: 100, // Update if project defaults change.
+    original_cost_pre_inverter: 90000000, // Update if project defaults change.
+    original_cost_post_inverter: 10000000, // Update if project defaults change.
+    expected_useful_life: 30, // Update if project defaults change.
+    inflation_multiplier: 0.027, // Update yearly.
+    annual_discount_rate: 0.03, // Check if update needed yearly.
     project_acreage: 0,
     auto_calculate_costs: true,
 
@@ -43,7 +43,7 @@ export default function MichiganSolar() {
     <div>
       <Navbar />
 
-        <div style={{ marginLeft: "1.5rem", marginTop: "2rem" }}>
+        <div className="additional-header-spacing">
           <h1 className="page-main-title">Michigan Solar Renewable Energy Tax Impacts Calculator</h1>
         </div>
 

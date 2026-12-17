@@ -41,7 +41,7 @@ export default function MIWindRealPropertyCalculator ({
                             </option>
                         </select>
                     </div>
-                    
+
                     <div className="infoWrapper">
                         <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                         <div className="infoBubble">

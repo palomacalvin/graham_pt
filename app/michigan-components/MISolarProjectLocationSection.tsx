@@ -10,7 +10,6 @@ interface Props {
   setProjectData: React.Dispatch<React.SetStateAction<ProjectData>>;
 }
 
-
 export default function MIProjectLocationSection({
   projectData,
   setProjectData,

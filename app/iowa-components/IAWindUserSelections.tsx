@@ -45,7 +45,7 @@ export default function IAWindUserSelections({
 
     // Default details.
     const DEFAULT_PROJECT_DETAILS = {
-      inflation_rate: 0.025, 
+      inflation_rate: 0.025,
       discount_rate: 0.03,
       auto_calculate_costs: true,
     };
@@ -70,7 +70,7 @@ export default function IAWindUserSelections({
     const [allCities, setAllCities] = useState<CityData[]>([]);
     const [filteredCities, setFilteredCities] = useState<CityData[]>([]);
 
-    // Fetch utility data on component mount
+    // Fetch utility data.
     useEffect(() => {
         async function fetchUtilities() {
             setIsLoadingUtilities(true);
@@ -89,7 +89,7 @@ export default function IAWindUserSelections({
     }, []);
 
 
-    // Handle selection changes in the utility dropdown
+    // Handle selection changes in the utility dropdown.
     const handleUtilityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const selectedName = e.target.value;
         const selectedUtility = utilities.find(u => u.name_of_utility === selectedName);
@@ -112,7 +112,6 @@ export default function IAWindUserSelections({
     }, [projectData.number_of_turbines, userEditedAcreage]);
 
 
-
     useEffect(() => {
         async function fetchCities() {
             try {
@@ -127,7 +126,7 @@ export default function IAWindUserSelections({
         fetchCities();
     }, []);
 
-    // Update filtered cities whenever the county changes
+    // Update filtered cities whenever the county changes.
     useEffect(() => {
         if (projectData.county_name) {
             const filtered = allCities.filter(
@@ -180,7 +179,7 @@ export default function IAWindUserSelections({
                         className="basicInputBox"
                     />
                 </label>
-            
+
                     <label>
                         Number of Turbines
                         <input
@@ -250,9 +249,9 @@ export default function IAWindUserSelections({
                     setUserEditedAcreage(false);
                     setProjectData(prev => ({
                         ...prev,
-                        nameplate_capacity: 100,
-                        number_of_turbines: 50,
-                        land_area: 50,
+                        nameplate_capacity: 100, // Update if project defaults change.
+                        number_of_turbines: 50, // Update if project defaults change.
+                        land_area: 50, // Update if project defaults change.
                     }));
                     }}
                     className="inPageButton"
@@ -269,7 +268,7 @@ export default function IAWindUserSelections({
                 <select
                     name="use_estimated_wind_net_acquisition_cost"
                     value={projectData.use_estimated_wind_net_acquisition_cost || ""}
-                    onChange={handleChange} // Let parent standard state handling process it cleanly
+                    onChange={handleChange}
                     className="basicInputBox"
                 >
                     <option value="">-- Choose Option --</option>
@@ -314,7 +313,7 @@ export default function IAWindUserSelections({
                 <input
                     type="number"
                     step="0.01"
-                    value={Math.round(projectData.inflation_rate * 10000) / 100} // Displays as 2.7%
+                    value={Math.round(projectData.inflation_rate * 10000) / 100}
                     onChange={(e) =>
                     setProjectData((prev) => ({
                         ...prev,
@@ -335,7 +334,7 @@ export default function IAWindUserSelections({
                         The default multiplier translates to a 2.5% average annual inflation rate. 
                         Users can override this default number and enter their own estimated 
                         average annual inflation rate multiplier if they prefer.
-                    </div>
+                    </div> {/* Update text if the inflation rate changes */}
                 </div>
             </div>
         </label>
@@ -346,7 +345,7 @@ export default function IAWindUserSelections({
                 <input
                     type="number"
                     step="0.01"
-                    value={projectData.discount_rate * 100} // Display as 3%
+                    value={projectData.discount_rate * 100}
                     onChange={(e) =>
                     setProjectData((prev) => ({
                         ...prev,
@@ -364,7 +363,7 @@ export default function IAWindUserSelections({
                         href="https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.85-3273-38.pdf">FEMP guidelines for analyzing renewable energy projects for federal agencies</a>.
                         Users can override this default rate and enter their own estimated 
                         discount rate if they prefer.
-                    </div>
+                    </div> {/* Update text if the discount rate changes */}
                 </div>
             </div>
             </label>
@@ -445,8 +444,7 @@ export default function IAWindUserSelections({
                         value={projectData.city_name || ""}
                         onChange={(e) => {
                             const selectedCity = filteredCities.find(c => c.city_name === e.target.value);
-                            
-                            // Sum all components for the fallback rate
+
                             const totalCityRate = selectedCity 
                                 ? (selectedCity.regular_without_ag + 
                                 selectedCity.debt_service + 

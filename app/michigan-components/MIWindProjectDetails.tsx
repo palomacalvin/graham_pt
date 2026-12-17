@@ -26,16 +26,16 @@ export default function MIWindProjectDetailsSection({
 
       setProjectData((prev) => ({
         ...prev,
-        original_cost_pre_interface: base_cost * 0.9,
-        original_cost_post_interface: base_cost * 0.1,
+        original_cost_pre_interface: base_cost * 0.9, // Update if project defaults change.
+        original_cost_post_interface: base_cost * 0.1, // Update if project defaults change.
       }));
     }, [projectData.nameplate_capacity, projectData.auto_calculate_costs]);
 
       const DEFAULT_PROJECT_DETAILS = {
-          nameplate_capacity: 100,
-          expected_useful_life: 30,
-          inflation_multiplier: 0.027,
-          annual_discount_rate: 0.03,
+          nameplate_capacity: 100, // Update if project defaults change.
+          expected_useful_life: 30, // Update if project defaults change.
+          inflation_multiplier: 0.027, // Update yearly.
+          annual_discount_rate: 0.03, // Check if update needed yearly.
           auto_calculate_costs: true,
       };
 
@@ -47,11 +47,11 @@ export default function MIWindProjectDetailsSection({
       };
 
   const acreage = projectData.project_acreage;
-  const acreage_default_value = acreage * 4285.7;
+  const acreage_default_value = acreage * 4285.7; // Update yearly.
 
   useEffect(() => {
     const acreage = projectData.project_acreage ?? 0;
-    const defaultValue = acreage * 4285.7;
+    const defaultValue = acreage * 4285.7; // Update yearly.
 
     const pre =
       projectData.pre_wind_taxable_value ?? defaultValue;
@@ -77,7 +77,7 @@ export default function MIWindProjectDetailsSection({
     projectData.real_property_ownership_change,
   ]);
 
-      const pre_wind = acreage * 4285.7;
+      const pre_wind = acreage * 4285.7; // Update yearly.
 
       const post_wind = projectData.real_property_ownership_change === "yes"
       ? projectData.post_wind_taxable_value ?? pre_wind
@@ -95,7 +95,7 @@ export default function MIWindProjectDetailsSection({
         number_2_2_turbines: 8,
         number_2_5_turbines: 8,
       };
-      
+
       const handleResetTurbines = () => {
         const total =
           DEFAULT_TURBINES.number_1_5_turbines +
@@ -150,7 +150,7 @@ export default function MIWindProjectDetailsSection({
 
 
     const handleResetPostWindValue = () => {
-      const resetValue = (projectData.project_acreage ?? 0) * 4285.7;
+      const resetValue = (projectData.project_acreage ?? 0) * 4285.7; // Update yearly.
 
       setProjectData(prev => ({
         ...prev,
@@ -286,8 +286,8 @@ export default function MIWindProjectDetailsSection({
                    onChange={(e) => {
                       let value = parseInt(e.target.value, 10) || 1;
 
-                      // Cap value at 35
-                      if (value > 35) value = 35;
+                      // Cap value at 35.
+                      if (value > 35) value = 35; // Update if project assumptions change.
 
                       setProjectData((prev) => ({
                         ...prev,
@@ -301,7 +301,7 @@ export default function MIWindProjectDetailsSection({
                     <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                     <div className="infoBubble">
                         Note: This calculator can only calculate revenues up to 35 years.
-                    </div>
+                    </div> {/* Update if project assumptions change */}
                 </div>
             </div>
         </label>
@@ -333,7 +333,7 @@ export default function MIWindProjectDetailsSection({
                         The default multiplier translates to a 2.7% average annual inflation rate. 
                         Users can override this default number and enter their own estimated 
                         average annual inflation rate multiplier if they prefer.
-                    </div>
+                    </div> {/* Update text if inflation rate changes */}
                 </div>
             </div>
         </label>
@@ -360,7 +360,7 @@ export default function MIWindProjectDetailsSection({
                         <a style={{ textDecoration: "underline" }} target="_blank" href="https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.85-3273-38.pdf">FEMP guidelines for analyzing renewable energy projects for federal agencies</a>.
                         Users can override this default rate and enter their own estimated 
                         discount rate if they prefer.
-                    </div>
+                    </div> {/* Update text if discount rate changes */}
                 </div>
 
                 </div>
@@ -368,7 +368,7 @@ export default function MIWindProjectDetailsSection({
 
       <br></br>
       <h1 className="page-section-title">Acreage and Turbines</h1>
-      
+
       <label>
         Number of 1.5 MW wind turbine towers in service:
         <input
@@ -533,7 +533,7 @@ export default function MIWindProjectDetailsSection({
                         </option>
                     </select>
                 </div>
-                
+
                 <div className="infoWrapper">
                     <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                     <div className="infoBubble">
@@ -565,7 +565,7 @@ export default function MIWindProjectDetailsSection({
                     <div className="infoBubble">
                       Note that the taxable value of land in Michigan is typically an adjusted assessed 
                       value set by the government and is less than the true market value. We assume a hypothetical $4,285.70 / acre
-                    </div>
+                    </div> {/* Update text yearly */}
                   </div>
                 </div>
               </label>

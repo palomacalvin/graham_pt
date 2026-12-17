@@ -17,8 +17,7 @@ interface Props {
   onSelectCounty?: (county: County | null) => void
 }
 
-const MAX_USEFUL_LIFE = 35;
-
+const MAX_USEFUL_LIFE = 35; // Update if project defaults change.
 
 export default function MNProjectLocationSection({
   projectData,
@@ -39,14 +38,14 @@ export default function MNProjectLocationSection({
   
         setProjectData((prev) => ({
             ...prev,
-            original_cost_pre_interface: base_cost * 0.9,
-            original_cost_post_interface: base_cost * 0.1,
+            original_cost_pre_interface: base_cost * 0.9, // Update if project defaults change.
+            original_cost_post_interface: base_cost * 0.1, // Update if project defaults change.
         }));
   }, [projectData.nameplateCapacity, projectData.auto_calculate_costs]);
   
   const DEFAULT_PROJECT_DETAILS = {
-      inflationRate: 0.027,
-      discountRate: 0.03,
+      inflationRate: 0.027, // Update yearly.
+      discountRate: 0.03, // Check if update needed yearly.
       auto_calculate_costs: true,
   };
 
@@ -188,7 +187,7 @@ export default function MNProjectLocationSection({
             />
           </label>
     </section>
-    
+
     <section>
       <br></br>
 
@@ -224,7 +223,7 @@ export default function MNProjectLocationSection({
                     The default multiplier translates to a 2.4% average annual inflation rate. 
                     Users can override this default number and enter their own estimated 
                     average annual inflation rate multiplier if they prefer.
-                </div>
+                </div> {/* Update text yearly if inflation rate changes */}
             </div>
         </div>
       </label>
@@ -251,7 +250,7 @@ export default function MNProjectLocationSection({
                 <a style={{ textDecoration: "underline" }} target="_blank" href="https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.85-3273-38.pdf">FEMP guidelines for analyzing renewable energy projects for federal agencies</a>.
                 Users can override this default rate and enter their own estimated 
                 discount rate if they prefer.
-            </div>
+            </div> {/* Update text yearly if discount rate changes */}
           </div>
         </div>
       </label>
@@ -280,7 +279,7 @@ export default function MNProjectLocationSection({
                   onChange={(e) => {
                     let value = parseInt(e.target.value, 10) || 1;
 
-                    // Cap value at 35
+                    // Cap value at 35.
                     if (value > MAX_USEFUL_LIFE) value = MAX_USEFUL_LIFE;
 
                     setProjectData((prev) => ({

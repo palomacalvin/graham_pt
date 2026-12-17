@@ -11,7 +11,6 @@ import { calculateMichiganTaxResults as calculateUPPRevenue } from "@/utils/MIUP
 import ProjectLifeBreakdown from "@/components/Breakdown";
 import CommunityBenefitsHeader from "@/components/CommunityBenefits";
 
-
 interface Props {
     projectData: ProjectData;
 }
@@ -93,7 +92,6 @@ export default function MISolarTaxResults( {projectData}: Props) {
         };
     }
 
-
     const {
         county: piltCounty,
         local_unit: piltLocalUnit,
@@ -105,7 +103,6 @@ export default function MISolarTaxResults( {projectData}: Props) {
     } = piltResults!;
 
     // ================= Helper functions ================= //
-
     // NPV calculation function.
     function calculateNPV(rate: number, cash_flows: number[]): number {
     const first_year = cash_flows[0] ?? 0;
@@ -120,7 +117,6 @@ export default function MISolarTaxResults( {projectData}: Props) {
 
 
     // ================= Non-PILT, all taxing units combined =================
-
     const non_pilt_total_all_taxing_units = county.totalPerYear.map((_, i) =>
         county.totalPerYear[i] +
         local_unit.totalPerYear[i] +
@@ -141,7 +137,6 @@ export default function MISolarTaxResults( {projectData}: Props) {
 
 
     // ================= PILT, all taxing units combined =================
-
     const pilt_total_all_taxing_units = piltCounty.totalPerYear.map((_, i) =>
         piltCounty.totalPerYear[i] +
         piltLocalUnit.totalPerYear[i] +
@@ -186,8 +181,7 @@ export default function MISolarTaxResults( {projectData}: Props) {
 
 
     // ================= UPP Revenue, all taxing units combined =================
-
-    const upp_total_all_taxing_units = 
+    const upp_total_all_taxing_units =
         uppRevenueResults
             ? uppRevenueResults.county.totalPerYear.map((_, i) =>
             uppRevenueResults?.county.totalPerYear[i] +
@@ -197,7 +191,7 @@ export default function MISolarTaxResults( {projectData}: Props) {
             uppRevenueResults?.community_college.totalPerYear[i] +
             uppRevenueResults?.public_authority.totalPerYear[i] +
             uppRevenueResults?.village.totalPerYear[i]
-    ) 
+    )
     : [];
 
     const upp_gross_all_units_revenue =
@@ -222,7 +216,6 @@ export default function MISolarTaxResults( {projectData}: Props) {
 
 
     // ======================= Non-PILT Total NPV By Year and Jurisdiction ===============
-
     function sumRevenueStreams(streams: number[][]): number[] {
     const years = streams[0]?.length ?? 0;
 
@@ -242,7 +235,6 @@ export default function MISolarTaxResults( {projectData}: Props) {
 
 
     // ======================= PILT Total NPV By Year and Jurisdiction ===============
-
     const pilt_total_npv_per_year = sumRevenueStreams([
         piltCounty.npv_per_year,
         piltLocalUnit.npv_per_year,
@@ -252,7 +244,6 @@ export default function MISolarTaxResults( {projectData}: Props) {
         piltPA.npv_per_year,
         piltVillage.npv_per_year
     ]);
-
 
     function sumJurisdictionPerYearArrays(
         base: number[],
@@ -306,9 +297,6 @@ export default function MISolarTaxResults( {projectData}: Props) {
         realPropertyResults?.village.totalPerYear,
         uppRevenueResults?.village.totalPerYear
     );
-
-
-
 
     const pilt_county_combined = sumJurisdictionPerYearArrays(
         piltCounty.totalPerYear,
@@ -521,9 +509,9 @@ export default function MISolarTaxResults( {projectData}: Props) {
                         <td>All Units</td>
 
                         {/* IPP */}
-                        <td>{formatCurrency(county.totalPerYear[0] + 
-                        local_unit.totalPerYear[0] + 
-                        school_district.totalPerYear[0] + 
+                        <td>{formatCurrency(county.totalPerYear[0] +
+                        local_unit.totalPerYear[0] +
+                        school_district.totalPerYear[0] +
                         intermediate_school_district.totalPerYear[0] +
                         community_college.totalPerYear[0] +
                         public_authority.totalPerYear[0] +
@@ -586,7 +574,6 @@ export default function MISolarTaxResults( {projectData}: Props) {
             <br></br>
 
             <h1 className="page-section-title-med">PILT Year 1 Results</h1>
-
 
             <table className="basicTable">
                 <thead>
@@ -745,9 +732,9 @@ export default function MISolarTaxResults( {projectData}: Props) {
             </table>
 
             <br></br>
-            
+
             <ProjectLifeBreakdown />
-            
+
             <br></br>
 
             <div className="buttonContainer">
@@ -938,8 +925,6 @@ export default function MISolarTaxResults( {projectData}: Props) {
                 </section>
             )}
 
-
-
             {visibleTable === "pilt" && (
 
                 <section>
@@ -1008,7 +993,7 @@ export default function MISolarTaxResults( {projectData}: Props) {
                                 + piltCC.gross + (realPropertyResults?.community_college.gross ?? 0) + (uppRevenueResults?.community_college.gross ?? 0)
                                 + piltPA.gross + (realPropertyResults?.public_authority.gross ?? 0) + (uppRevenueResults?.public_authority.gross ?? 0)
                                 + piltVillage.gross + (realPropertyResults?.village.gross ?? 0) + (uppRevenueResults?.village.gross ?? 0))}</td>
-                                
+
                                 <td>{formatCurrency(piltCounty.npv + (realPropertyResults?.county.npv ?? 0) + (uppRevenueResults?.county.npv ?? 0) 
                                 + piltLocalUnit.npv + (realPropertyResults?.local_unit.npv ?? 0) + (uppRevenueResults?.local_unit.npv ?? 0) 
                                 + piltSchoolDistrict.npv + (realPropertyResults?.school_district.npv ?? 0) + (uppRevenueResults?.school_district.npv ?? 0) +
@@ -1123,33 +1108,31 @@ export default function MISolarTaxResults( {projectData}: Props) {
 
                     <tbody>
                         <tr>
-                            <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
+                            <td className="com-benefits-table-logo"><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
                             <td>Roadway Maintenance</td>
                             <td>County</td>
-                            <td>~$1,152 per mile</td>
-                            <td>
-                                ~{Math.round((county.npv) / 1152)} miles
-                            </td>
-                            <td>~{Math.round((piltCounty.npv) / 1152)} miles
+                            <td>~$1,152 per mile</td> {/* Update yearly */}
+                            <td>~{Math.round((county.npv) / 1152)} miles </td> {/* Update yearly */}
+                            <td>~{Math.round((piltCounty.npv) / 1152)} miles {/* Update yearly */}
                             </td>
                         </tr>
 
                         <tr>
-                            <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/firefighter.png" alt="Vector graphic of a firefighter"></img></td>
+                            <td className="com-benefits-table-logo"><img src="/photos-logos/firefighter.png" alt="Vector graphic of a firefighter"></img></td>
                             <td>Firefighters</td>
                             <td>Township</td>
-                            <td>~$71,835 per annual salary</td>
-                            <td>~{Math.round((local_unit.npv) / 71835)} full-time employee (FTE) annual salaries</td>
-                            <td>~{Math.round((piltLocalUnit.npv / 71835))} full-time employee (FTE) annual salaries</td>
+                            <td>~$71,835 per annual salary</td> {/* Update yearly */}
+                            <td>~{Math.round((local_unit.npv) / 71835)} full-time employee (FTE) annual salaries</td> {/* Update yearly */}
+                            <td>~{Math.round((piltLocalUnit.npv / 71835))} full-time employee (FTE) annual salaries</td> {/* Update yearly */}
                         </tr>
 
                         <tr>
-                            <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a fire truck"></img></td>
+                            <td className="com-benefits-table-logo"><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a fire truck"></img></td>
                             <td>Fire Trucks</td>
                             <td>Township</td>
-                            <td>~$2,100,000 per unit</td>
-                            <td>~{Math.round((local_unit.npv) / 2100000)} fire truck(s)</td>
-                            <td>~{Math.round((piltLocalUnit.npv) / 2100000)} fire truck(s)</td>
+                            <td>~$2,100,000 per unit</td> {/* Update yearly */}
+                            <td>~{Math.round((local_unit.npv) / 2100000)} fire truck(s)</td> {/* Update yearly */}
+                            <td>~{Math.round((piltLocalUnit.npv) / 2100000)} fire truck(s)</td> {/* Update yearly */}
                         </tr>
                     </tbody>
                 </table>

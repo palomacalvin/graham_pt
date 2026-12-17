@@ -27,16 +27,16 @@ export default function MISolarProjectDetailsSection ({
 
         setProjectData((prev) => ({
             ...prev,
-            original_cost_pre_inverter: base_cost * 0.9,
-            original_cost_post_inverter: base_cost * 0.1,
+            original_cost_pre_inverter: base_cost * 0.9, // Update multiplier if project defaults change.
+            original_cost_post_inverter: base_cost * 0.1, // Update multiplier if project defaults change.
         }));
     }, [projectData.nameplate_capacity, projectData.auto_calculate_costs]);
 
     const DEFAULT_PROJECT_DETAILS = {
-        nameplate_capacity: 100,
-        expected_useful_life: 30,
-        inflation_multiplier: 0.027,
-        annual_discount_rate: 0.03,
+        nameplate_capacity: 100, // Update if project defaults change.
+        expected_useful_life: 30, // Update if project defaults change.
+        inflation_multiplier: 0.027, // Update yearly.
+        annual_discount_rate: 0.03, // Check if update needed yearly.
         auto_calculate_costs: true,
     };
 
@@ -48,7 +48,7 @@ export default function MISolarProjectDetailsSection ({
     };
 
 
-    const years = Math.min(projectData.expected_useful_life ?? 30, 35);
+    const years = Math.min(projectData.expected_useful_life ?? 30, 35); // Update if min./max. project lifespan changes.
 
     const years_array = Array.from({ length: years }, (_, i) => i + 1);
 
@@ -58,7 +58,7 @@ export default function MISolarProjectDetailsSection ({
             <h1 className="page-section-title">Project Details</h1>
 
             <AllFieldsRequired />
-            
+
             <br></br>
 
             <button
@@ -68,7 +68,7 @@ export default function MISolarProjectDetailsSection ({
             >
                 Reset to Defaults
             </button>
-            
+
             <label>
                 Nameplate capacity of solar project (in megawatts):
                 <div className="inputWithInfo">
@@ -173,7 +173,7 @@ export default function MISolarProjectDetailsSection ({
                    onChange={(e) => {
                       let value = parseInt(e.target.value, 10) || 1;
 
-                      // Cap value at 35
+                      // Cap value at 35.
                       if (value > 35) value = 35;
 
                       setProjectData((prev) => ({
@@ -193,8 +193,6 @@ export default function MISolarProjectDetailsSection ({
             </div>
         </label>
 
-    
-
         <label>
             Average annual inflation rate:
             <div className="inputWithInfo">
@@ -210,7 +208,6 @@ export default function MISolarProjectDetailsSection ({
                     }
                     className="basicInputBox"
                 /> %
-                
 
                 <div className="infoWrapper">
                     <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
@@ -221,7 +218,7 @@ export default function MISolarProjectDetailsSection ({
                         The default multiplier translates to a 2.7% average annual inflation rate. 
                         Users can override this default number and enter their own estimated 
                         average annual inflation rate multiplier if they prefer.
-                    </div>
+                    </div> {/* Update text if the inflation rate changes */}
                 </div>
             </div>
         </label>
@@ -248,7 +245,7 @@ export default function MISolarProjectDetailsSection ({
                         <a style={{ textDecoration: "underline" }} target="_blank" href="https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.85-3273-38.pdf">FEMP guidelines for analyzing renewable energy projects for federal agencies</a>.
                         Users can override this default rate and enter their own estimated 
                         discount rate if they prefer.
-                    </div>
+                    </div> {/* Update text if the discount rate changes */}
                 </div>
 
             </div>

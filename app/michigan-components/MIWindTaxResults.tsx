@@ -10,7 +10,6 @@ import { calculateMichiganTaxResults as calculateUPPRevenue } from "@/utils/MIUP
 import ProjectLifeBreakdown from "@/components/Breakdown";
 import CommunityBenefitsHeader from "@/components/CommunityBenefits";
 
-
 interface Props {
     projectData: ProjectData;
 }
@@ -36,8 +35,8 @@ export default function MIWindTaxResults( {projectData}: Props) {
         useState<MIMultiplicationFactors[]>([]);
 
     const nonPiltResults = multiplicationFactors.length
-    ? calculateNonPILT(projectData, multiplicationFactors)
-    : null;
+        ? calculateNonPILT(projectData, multiplicationFactors)
+        : null;
 
     const {
         county,
@@ -66,7 +65,7 @@ export default function MIWindTaxResults( {projectData}: Props) {
         ? calculateUPPRevenue(projectData, multiplicationFactors)
         : null;
 
-    // Helper to provide empty structure for a taxing unit
+    // Helper to provide empty structure for a taxing unit.
     function emptyUnit() {
         return {
             allocated: [],
@@ -88,9 +87,7 @@ export default function MIWindTaxResults( {projectData}: Props) {
         };
     }
 
-
     // ================= All unit helper functions =================
-
     // NPV calculation function.
     function calculateNPV(rate: number, cash_flows: number[]): number {
     const first_year = cash_flows[0] ?? 0;
@@ -105,7 +102,6 @@ export default function MIWindTaxResults( {projectData}: Props) {
 
 
     // ================= NON-PILT ALL TAXING UNITS COMBINED =================
-
     const non_pilt_total_all_taxing_units = county.totalPerYear.map((_, i) =>
         county.totalPerYear[i] +
         local_unit.totalPerYear[i] +
@@ -125,7 +121,6 @@ export default function MIWindTaxResults( {projectData}: Props) {
     );
 
     // ================= REAL PROPERTY REVENUE ALL UNITS COMBINED =================
-
     const real_property_revenue_all_units =
         realPropertyResults
             ? realPropertyResults.county.totalPerYear.map((_, i) =>
@@ -147,9 +142,7 @@ export default function MIWindTaxResults( {projectData}: Props) {
         real_property_revenue_all_units
     );
 
-
     // ================= UPP REVENUE ALL TAXING UNITS COMBINED =================
-
     const upp_total_all_taxing_units = 
         uppRevenueResults
             ? uppRevenueResults.county.totalPerYear.map((_, i) =>
@@ -160,7 +153,7 @@ export default function MIWindTaxResults( {projectData}: Props) {
             uppRevenueResults?.community_college.totalPerYear[i] +
             uppRevenueResults?.public_authority.totalPerYear[i] +
             uppRevenueResults?.village.totalPerYear[i]
-    ) 
+    )
     : [];
 
     const upp_gross_all_units_revenue =
@@ -170,7 +163,6 @@ export default function MIWindTaxResults( {projectData}: Props) {
         projectData.annual_discount_rate ?? 0.05,
         upp_total_all_taxing_units ?? 0
     );
-
 
     // ======================= Total Gross By Year and Jurisdiction ===============
     const total_gross_per_year = county.totalPerYear.map((_, index) =>
@@ -185,7 +177,6 @@ export default function MIWindTaxResults( {projectData}: Props) {
 
 
     // ======================= Non-PILT Total NPV By Year and Jurisdiction ===============
-
     function sumRevenueStreams(streams: number[][]): number[] {
     const years = streams[0]?.length ?? 0;
 
@@ -203,10 +194,7 @@ export default function MIWindTaxResults( {projectData}: Props) {
         village.npv_per_year
     ]);
 
-
     // ======================= PILT Total NPV By Year and Jurisdiction ===============
-
-
     function sumJurisdictionPerYearArrays(
         base: number[],
         realProperty?: number[],
@@ -271,16 +259,12 @@ export default function MIWindTaxResults( {projectData}: Props) {
         non_pilt_village_combined,
     ]);
 
-
     const total_gross_all_units_final = calculateGrossTotal(total_gross_per_year_final);
-    // const pilt_total_gross_all_units_final = calculateGrossTotal(pilt_total_gross_per_year_final);
 
     const total_npv_all_units_final = calculateNPV(
         projectData.annual_discount_rate ?? 0,
         total_gross_per_year_final
     );
-
-  
 
     useEffect(() => {
         const fetchFactors = async () => {
@@ -312,7 +296,6 @@ export default function MIWindTaxResults( {projectData}: Props) {
 
         fetchFactors();
     }, []);
-
 
     return (
         <section>
@@ -450,7 +433,6 @@ export default function MIWindTaxResults( {projectData}: Props) {
                         </td>
 
                         {/* TOTAL */}
-
                         <td>
                             {formatCurrency(
                                 county.totalPerYear[0] + 
@@ -567,7 +549,7 @@ export default function MIWindTaxResults( {projectData}: Props) {
                                 community_college.gross + (realPropertyResults?.community_college.gross ?? 0) + (uppRevenueResults?.community_college.gross ?? 0) + 
                                 public_authority.gross + (realPropertyResults?.public_authority.gross ?? 0) + (uppRevenueResults?.public_authority.gross ?? 0) + 
                                 village.gross + (realPropertyResults?.village.gross ?? 0) + (uppRevenueResults?.village.gross ?? 0)))}</td>
-                                
+
                                 <td>{formatCurrency(county.npv + (realPropertyResults?.county.npv ?? 0) + (uppRevenueResults?.county.npv ?? 0) 
                                 + local_unit.npv + (realPropertyResults?.local_unit.npv ?? 0) + (uppRevenueResults?.local_unit.npv ?? 0) 
                                 + school_district.npv + (realPropertyResults?.school_district.npv ?? 0) + (uppRevenueResults?.school_district.npv ?? 0)
@@ -665,7 +647,6 @@ export default function MIWindTaxResults( {projectData}: Props) {
                 </section>
             )}
 
-
             <br></br>
             <section>
                 <CommunityBenefitsHeader />
@@ -685,9 +666,9 @@ export default function MIWindTaxResults( {projectData}: Props) {
                             <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
                             <td>Roadway Maintenance</td>
                             <td>County</td>
-                            <td>~$1,152 per mile</td>
+                            <td>~$1,152 per mile</td> {/* Update yearly. */}
                             <td>
-                                ~{Math.round((county.npv) / 1152)} miles
+                                ~{Math.round((county.npv) / 1152)} miles {/* Update yearly. */}
                             </td>
                         </tr>
 
@@ -695,19 +676,18 @@ export default function MIWindTaxResults( {projectData}: Props) {
                             <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/firefighter.png" alt="Vector graphic of a firefighter"></img></td>
                             <td>Firefighters</td>
                             <td>Township</td>
-                            <td>~$71,835 per annual salary</td>
-                            <td>~{Math.round((local_unit.npv) / 71835)} full-time employee (FTE) annual salaries</td>
+                            <td>~$71,835 per annual salary</td> {/* Update yearly. */}
+                            <td>~{Math.round((local_unit.npv) / 71835)} full-time employee (FTE) annual salaries</td> {/* Update yearly. */}
                         </tr>
 
                         <tr>
                             <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a fire truck"></img></td>
                             <td>Fire Trucks</td>
                             <td>Township</td>
-                            <td>~$2,100,000 per unit</td>
-                            <td>~{Math.round((local_unit.npv) / 2100000)} fire truck(s)</td>
+                            <td>~$2,100,000 per unit</td> {/* Update yearly. */}
+                            <td>~{Math.round((local_unit.npv) / 2100000)} fire truck(s)</td> {/* Update yearly. */}
                         </tr>
                     </tbody>
-
 
                 </table>
             </section>

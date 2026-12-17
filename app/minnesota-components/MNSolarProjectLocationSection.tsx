@@ -7,7 +7,6 @@ import { useEffect } from "react";
 import { useState } from "react";
 import AllFieldsRequired from "@/components/AllFieldsRequired";
 
-
 interface Props {
   projectData: ProjectData;
   handleChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
@@ -17,7 +16,7 @@ interface Props {
   onSelectCounty?: (county: County | null) => void
 }
 
-const MAX_USEFUL_LIFE = 35;
+const MAX_USEFUL_LIFE = 35; // Update if project assumptions change.
 
 export default function MNSolarProjectLocationSection({
   projectData,
@@ -39,14 +38,14 @@ export default function MNSolarProjectLocationSection({
 
       setProjectData((prev) => ({
           ...prev,
-          original_cost_pre_inverter: base_cost * 0.9,
-          original_cost_post_inverter: base_cost * 0.1,
+          original_cost_pre_inverter: base_cost * 0.9, // Update if project defaults change.
+          original_cost_post_inverter: base_cost * 0.1, // Update if project defaults change.
       }));
   }, [projectData.nameplateCapacity, projectData.auto_calculate_costs]);
 
   const DEFAULT_PROJECT_DETAILS = {
-      inflationRate: 0.027,
-      discountRate: 0.03,
+      inflationRate: 0.027, // Update yearly.
+      discountRate: 0.03, // Check if update needed yearly.
       auto_calculate_costs: true,
   };
 
@@ -134,7 +133,7 @@ export default function MNSolarProjectLocationSection({
       />
 
       <br></br>
-      
+
       <div className="info-callout-box">
         <p>
           Note that the County Average Land Market Value and the Estimated Solar Capacity Factor
@@ -174,7 +173,6 @@ export default function MNSolarProjectLocationSection({
         </button>
       </label>
 
-    
       {projectData.pilotAgreement && (
         <label>
           Enter the PILOT Annual Payment amount ($):
@@ -218,7 +216,7 @@ export default function MNSolarProjectLocationSection({
                     The default multiplier translates to a 2.4% average annual inflation rate. 
                     Users can override this default number and enter their own estimated 
                     average annual inflation rate multiplier if they prefer.
-                </div>
+                </div> {/* Update text if inflation rate changes */}
             </div>
         </div>
     </label>
@@ -245,7 +243,7 @@ export default function MNSolarProjectLocationSection({
                     <a style={{ textDecoration: "underline" }} target="_blank" href="https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.85-3273-38.pdf">FEMP guidelines for analyzing renewable energy projects for federal agencies</a>.
                     Users can override this default rate and enter their own estimated 
                     discount rate if they prefer.
-                </div>
+                </div> {/* Update text if discount rate changes */}
             </div>
           </div>
         </label>
@@ -270,7 +268,7 @@ export default function MNSolarProjectLocationSection({
                     step="1"
                     min={1}
                     max={MAX_USEFUL_LIFE}
-                    value={projectData.expected_useful_life ?? 30}
+                    value={projectData.expected_useful_life ?? 30} // Update if expected lifespan changes.
                    onChange={(e) => {
                       let value = parseInt(e.target.value, 10) || 1;
 
@@ -289,7 +287,7 @@ export default function MNSolarProjectLocationSection({
                     <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                     <div className="infoBubble">
                         Note: This calculator can only calculate revenues up to 35 years.
-                    </div>
+                    </div> {/* Update if maximum lifespan changes. */}
                 </div>
             </div>
         </label>

@@ -29,20 +29,20 @@ export default function ProjectForm() {
     city_name: "MARSHALLTOWN",
     school_district: "MARSHALLTOWN",
 
-    land_area: 700,
-    inflation_rate: 0.025,
-    discount_rate: 0.03,
-    nameplate_capacity: 100,
-    expected_useful_life: 30,
+    land_area: 700, // Update if project defaults change.
+    inflation_rate: 0.025, // Update yearly.
+    discount_rate: 0.03, // Update yearly.
+    nameplate_capacity: 100, // Update if project defaults change.
+    expected_useful_life: 30, // Update if project assumptions change.
 
     is_located_in_city: false,
     city_rural_classification: "rural",
 
-    school_total_rate: 15.95910,
+    school_total_rate: 15.95910, // Update yearly.
 
-    number_of_turbines: 50,
+    number_of_turbines: 50, // Update if project defaults change.
     is_project_tif: "",
-    tif_percentage: 50.00,
+    tif_percentage: 50.00, // Check if update needed yearly.
 
     use_estimated_wind_net_acquisition_cost: "yes", 
     wind_net_acquisition_cost: 0,
@@ -101,7 +101,7 @@ export default function ProjectForm() {
     <div>
       <Navbar />
 
-      <div style={{marginLeft: "1.5rem", marginTop: "2rem"}}>
+      <div className="additional-header-spacing">
           <h1 className="page-main-title">Iowa Wind Renewable Energy Tax Impacts Calculator</h1>
       </div>
 

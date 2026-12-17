@@ -18,7 +18,7 @@ export default function MIWindProjectLocationSection({
 
   const handleSelectLocation = useCallback((location: any) => {
       if (!location) return;
-  
+
       setProjectData((prev) => ({
         ...prev,
         ...location,
@@ -27,14 +27,13 @@ export default function MIWindProjectLocationSection({
 
 
   return (
-    <section style={{ marginBottom: "0" }}>
+    <section>
       <h1 className="page-section-title">Project Location Information</h1>
 
         <LocationSelector
             stateName="MICHIGAN"
             onSelectLocation={(handleSelectLocation)}
         />
-
 
       {projectData && (
         <>

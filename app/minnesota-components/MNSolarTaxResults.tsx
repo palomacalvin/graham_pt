@@ -19,9 +19,7 @@ interface Props {
   formerSchoolDistrictRealPropertyTaxRevenue: number;
 
   discountRate: number;
-
   expectedUsefulLife: number;
-
   inflationRate: number;
 
 }
@@ -105,8 +103,8 @@ export default function TaxResults({ totalProductionRevenue, realPropertyTaxReve
 
   // Production revenue variable arrays.
   const productionRevenues = {
-    countyProduction: totalProductionRevenue * 0.8,
-    cityProduction: totalProductionRevenue * 0.2,
+    countyProduction: totalProductionRevenue * 0.8, // Update if project assumptions change.
+    cityProduction: totalProductionRevenue * 0.2, // Update if project assumptions change.
   }
 
   // Production revenue names for display in table.
@@ -144,8 +142,6 @@ export default function TaxResults({ totalProductionRevenue, realPropertyTaxReve
     schoolPerYear[i]
   );
 
-
-
   // Gross and NPV results.
   const grossCounty = calculateGrossTotal(countyPerYear);
   const grossCity = calculateGrossTotal(cityPerYear);
@@ -158,7 +154,6 @@ export default function TaxResults({ totalProductionRevenue, realPropertyTaxReve
   // Gross and NPV totals.
   const grossTotal = grossCounty + grossCity + grossSchool;
   const npvTotal = npvCounty + npvCity + npvSchool;
-
 
   // Creates formatting for the results, adding $ and separating commas.
   const formatCurrency = (value: number) => {
@@ -360,9 +355,8 @@ export default function TaxResults({ totalProductionRevenue, realPropertyTaxReve
       </tbody>
     </table>
 
-
     <br></br>
-    
+
     <section>
       <table className="basicTable">
         <thead>
@@ -430,30 +424,28 @@ export default function TaxResults({ totalProductionRevenue, realPropertyTaxReve
 
           <tbody>
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
                   <td>Roadway Maintenance</td>
                   <td>County</td>
-                  <td>~$12,492 per mile</td>
-                  <td>
-                      ~{Math.round((npvCounty) / 12492)} miles
-                  </td>
+                  <td>~$12,492 per mile</td> {/* Update yearly */}
+                  <td>~{Math.round((npvCounty) / 12492)} miles </td> {/* Update yearly */}
               </tr>
 
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a fire truck"></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a fire truck"></img></td>
                   <td>Fire Trucks</td>
                   <td>City/Township</td>
-                  <td>~$1,100,000 per unit</td>
-                  <td>~{Math.round((npvCity) / 1100000)} fire truck(s)</td>
+                  <td>~$1,100,000 per unit</td> {/* Update yearly */}
+                  <td>~{Math.round((npvCity) / 1100000)} fire truck(s)</td> {/* Update yearly */}
               </tr>
 
 
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/teacher.png" alt="Vector graphic of a firefighter"></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/teacher.png" alt="Vector graphic of a firefighter"></img></td>
                   <td>Public School Teachers</td>
                   <td>School District</td>
-                  <td>~$97,056 per annual salary</td>
-                  <td>~{Math.round((npvSchool) / 97056)} FTE (full-time employee) annual salaries</td>
+                  <td>~$97,056 per annual salary</td> {/* Update yearly */}
+                  <td>~{Math.round((npvSchool) / 97056)} FTE (full-time employee) annual salaries</td> {/* Update yearly */}
               </tr>
           </tbody>
       </table>

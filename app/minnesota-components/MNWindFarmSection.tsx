@@ -11,9 +11,9 @@ interface Props {
 
 }
 
-const DEFAULT_TURBINES = 50;
-const DEFAULT_LAND = 50;
-const DEFAULT_CAPACITY = 100;
+const DEFAULT_TURBINES = 50; // Update if project assumptions change.
+const DEFAULT_LAND = 50; // Update if project assumptions change.
+const DEFAULT_CAPACITY = 100; // Update if project assumptions change.
 
 export default function WindFarmSection({ projectData, handleChange, setProjectData }: Props) {
   // State for determining whether the user has manually overridden the land area or not.
