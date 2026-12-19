@@ -18,7 +18,7 @@ interface Props {
     setTaxUnits: React.Dispatch<React.SetStateAction<TaxUnit[]>>;
 }
 
-const MAX_USEFUL_LIFE = 35; // Update if default assumptions change. 
+const MAX_USEFUL_LIFE = 35; // Update if default assumptions change.
 
 // Default tax unit definition; example for users.
 export const createDefaultTaxUnits = (): TaxUnit[] =>
@@ -78,7 +78,7 @@ export default function ILUserSelections({
     // Default details.
     const DEFAULT_PROJECT_DETAILS = {
       inflation_rate: 0.029,  // Update yearly. 
-      discount_rate: 0.03, // Update yearly.
+      discount_rate: 0.03, // Check if update needed yearly.
       auto_calculate_costs: true,
     };
 
@@ -112,8 +112,7 @@ export default function ILUserSelections({
             ...prev,
             land_area: prev.nameplate_capacity * 7 // Update multiplier if default assumptions change.
         }));
-    }, [projectData.nameplate_capacity, projectData.project_type, userEditedSolarRelation]);
-    
+    }, [projectData.nameplate_capacity, projectData.project_type, userEditedSolarRelation]);    
 
     // Resets the tax unit table to default if the user clicks the reset button.
     const handleResetTaxUnits = () => {

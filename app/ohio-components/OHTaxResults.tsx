@@ -17,7 +17,7 @@ export default function OHTaxResults({ projectData }: OHTaxResultsProps) {
     const isSolar = projectData.project_type === "Solar";
     const isWind = projectData.project_type === "Wind";
 
-    const years = projectData.expected_useful_life || 30;
+    const years = projectData.expected_useful_life || 30; // Update if project defaults change.
     const startYear = new Date().getFullYear();
 
     // Helper to aggregate results by category.
@@ -44,7 +44,6 @@ export default function OHTaxResults({ projectData }: OHTaxResultsProps) {
         };
 
     const currentYear = new Date().getFullYear();
-
     const calculatedUnits = useMemo(() => calculateOHRevenue(projectData), [projectData]);
 
     const countyNPV = calculatedUnits.find(u => 
@@ -61,7 +60,6 @@ export default function OHTaxResults({ projectData }: OHTaxResultsProps) {
       u.name.toUpperCase().includes("TWP") || 
       u.name.toUpperCase().includes("TOWNSHIP")
     )?.npvTotal || 0;
-
 
   return (
     <div>
@@ -106,7 +104,6 @@ export default function OHTaxResults({ projectData }: OHTaxResultsProps) {
           </table>
         </>
       )}
-
 
         {(!isQEP && isSolar) && (
         <>
@@ -260,7 +257,6 @@ export default function OHTaxResults({ projectData }: OHTaxResultsProps) {
               </tr>
             ))}
 
-            {/* Final row: Sum of all units */}
             <tr className="rowHighlight">
               <td><strong>All Jurisdictions</strong></td>
               <td><strong>{formatCurrency(calculatedUnits.reduce((sum, u) => sum + u.grossTotal, 0))}</strong></td>
@@ -311,7 +307,7 @@ export default function OHTaxResults({ projectData }: OHTaxResultsProps) {
                 {formatCurrency(calculatedUnits.reduce((sum, u) => sum + u.npvTotal, 0))}
               </td>
             </tr>
-          
+
           </tbody>
         </table>
 
@@ -328,34 +324,30 @@ export default function OHTaxResults({ projectData }: OHTaxResultsProps) {
 
           <tbody>
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
                   <td>Roadway Maintenance</td>
                   <td>County</td>
-                  <td>~$18,948 per mile</td>
-                  <td>
-                      ~{Math.round((countyNPV) / 18948)} miles
-                  </td>
+                  <td>~$18,948 per mile</td> {/* Update Yearly */}
+                  <td>~{Math.round((countyNPV) / 18948)} miles</td>{/* Update Yearly */}
               </tr>
 
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a firefighter"></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a firefighter"></img></td>
                   <td>Fire Trucks</td>
                   <td>Township</td>
-                  <td>~$2,100,000 per regular fire truck</td>
-                  <td>~{Math.round((townshipNPV) / 2100000)} fire truck(s)</td>
+                  <td>~$2,100,000 per regular fire truck</td> {/* Update Yearly */}
+                  <td>~{Math.round((townshipNPV) / 2100000)} fire truck(s)</td> {/* Update Yearly */}
               </tr>
 
               <tr>
                   <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/teacher.png" alt="Vector graphic of a fire truck"></img></td>
                   <td>Public School Teachers</td>
                   <td>School District</td>
-                  <td>~$94,585 per annual salary</td>
-                  <td>~{Math.round((schoolNPV) / 94585)} full-time employee annual salaries</td>
+                  <td>~$94,585 per annual salary</td> {/* Update Yearly */}
+                  <td>~{Math.round((schoolNPV) / 94585)} full-time employee annual salaries</td> {/* Update Yearly */}
               </tr>
           </tbody>
       </table>
-
-
     </div>
   );
 }

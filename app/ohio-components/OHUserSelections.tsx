@@ -7,7 +7,6 @@ import { useEffect } from "react";
 import { Jurisdiction } from "@/types/OHProject";
 import AllFieldsRequired from "@/components/AllFieldsRequired";
 
-
 interface Props {
     projectData: ProjectData;
     handleChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
@@ -15,7 +14,7 @@ interface Props {
     onSelectLocation?: (location: TaxData | null) => void;
 }
 
-const MAX_USEFUL_LIFE = 30;
+const MAX_USEFUL_LIFE = 30; // Update if default assumptions change.
 
 export default function OHUserSelections({
   projectData,
@@ -25,8 +24,8 @@ export default function OHUserSelections({
 
     // Default details.
     const DEFAULT_PROJECT_DETAILS = {
-      inflation_rate: 0.025, 
-      discount_rate: 0.03,
+      inflation_rate: 0.025, // Update yearly.
+      discount_rate: 0.03, // Check if update needed yearly.
       auto_calculate_costs: true,
     };
 
@@ -75,10 +74,10 @@ export default function OHUserSelections({
 
         setProjectData(prev => ({
             ...prev,
-            land_area: prev.nameplate_capacity * 7
+            land_area: prev.nameplate_capacity * 7 // Update multiplier if default assumptions change.
         }));
     }, [projectData.nameplate_capacity, projectData.project_type, userEditedSolarRelation]);
-    
+
     const isQEPEligible = (() => {
         const level = projectData.pct_employed_construction_workers;
 
@@ -99,9 +98,7 @@ export default function OHUserSelections({
         }
 
         return false;
-
     }) ();
-    
 
     useEffect(() => {
         if (!isQEPEligible && projectData.is_project_status_qep === "yes") {
@@ -112,7 +109,6 @@ export default function OHUserSelections({
             }));
         }
     }, [projectData.pct_employed_construction_workers, projectData.project_type, isQEPEligible, setProjectData]);
-    
 
   return (
     <>
@@ -176,7 +172,7 @@ export default function OHUserSelections({
                                 const newCapacity = Number(e.target.value);
 
                                 setProjectData(prev => {
-                                    const expectedAcreage = newCapacity * 7;
+                                    const expectedAcreage = newCapacity * 7; // Update multiplier if default assumptions change.
 
                                     return {
                                     ...prev,
@@ -188,7 +184,7 @@ export default function OHUserSelections({
                             className="basicInputBox"
                         />
                     </label>
-            
+
                     <label className="inputWithInfo">
                         Fenceline Acres:
                         <input
@@ -206,7 +202,7 @@ export default function OHUserSelections({
                             <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                             <div className="infoBubble">
                                 For solar projects, we assume 7 fenceline acres per mega-watt.
-                            </div>
+                            </div> {/* Update text if multiplier changes above */}
                         </div>
                     </label>
 
@@ -232,7 +228,7 @@ export default function OHUserSelections({
                             setUserEditedSolarRelation(false);
                             setProjectData(prev => ({
                             ...prev,
-                            land_area: prev.nameplate_capacity * 7
+                            land_area: prev.nameplate_capacity * 7 // Update multiplier if default assumptions change.
                             }));
                         }}
                         className="inPageButton"
@@ -348,7 +344,7 @@ export default function OHUserSelections({
                         step="1"
                         min={1}
                         max={MAX_USEFUL_LIFE}
-                        value={projectData.expected_useful_life ?? 30}
+                        value={projectData.expected_useful_life ?? 30} // Update if default project lifespan changes.
                     onChange={(e) => {
                         let value = parseInt(e.target.value, 10) || 1;
 
@@ -367,18 +363,18 @@ export default function OHUserSelections({
                         <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                         <div className="infoBubble">
                             Note: This calculator can only calculate revenues up to 30 years.
-                        </div>
+                        </div> {/* Update text if default project lifespan changes above */}
                     </div>
                 </div>
             </label>
 
-            <br></br>
+        <br></br>
 
-            <h1 className="page-section-title">Inflation Factors</h1>
+        <h1 className="page-section-title">Inflation Factors</h1>
 
-            <AllFieldsRequired />
+        <AllFieldsRequired />
 
-            <br></br>
+        <br></br>
 
         <label>
             Average annual inflation rate:
@@ -407,7 +403,7 @@ export default function OHUserSelections({
                         The default multiplier translates to a 2.5% average annual inflation rate. 
                         Users can override this default number and enter their own estimated 
                         average annual inflation rate multiplier if they prefer.
-                    </div>
+                    </div> {/* Update text if the inflation rate changes */}
                 </div>
             </div>
         </label>
@@ -436,7 +432,7 @@ export default function OHUserSelections({
                         href="https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.85-3273-38.pdf">FEMP guidelines for analyzing renewable energy projects for federal agencies</a>.
                         Users can override this default rate and enter their own estimated 
                         discount rate if they prefer.
-                    </div>
+                    </div> {/* Update text if the discount rate changes */}
                 </div>
             </div>
             </label>
@@ -489,10 +485,9 @@ export default function OHUserSelections({
                     <br></br>
                 </div>
 
-
                     <label>Total Calculated Personal Property Valuation:
                         <div className="inputWithInfo">
-                    
+
                     <input 
                         type="number"
                         name="assumed_personal_property_valuation"
@@ -500,7 +495,7 @@ export default function OHUserSelections({
                         className="basicDataBox"
                         readOnly
                     />
-        
+
                     <div className="infoWrapper">
                     <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                         <div className="infoBubble">
@@ -514,115 +509,111 @@ export default function OHUserSelections({
                 </label>
                 <br></br>
             </>
-                
-            )}
+        )}
+
+        <label>
+            Percentage of Employed Construction Workers that are from Ohio:
+            <div className="inputWithInfo">
+            <select
+                name="pct_employed_construction_workers"
+                value={projectData.pct_employed_construction_workers}
+                onChange={handleChange}
+                className="basicInputBox"
+            >
+                <option value="">Select</option>
+                <option value="less_than_50">Less than 50%</option>
+                <option value="from_50_to_59">50 to 59%</option>
+                <option value="from_60_to_69">60 to 69%</option>
+                <option value="from_70_to_74">70 to 74%</option>
+                <option value="more_than_75">Greater than 75%</option>
+            </select>
+            <div className="infoWrapper">
+                <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
+                <div className="infoBubble">
+                    Note that to qualify for QEP projects, a minimum of 70% of employed construction
+                    workers must be residents of Ohio.
+                </div>
+            </div>
+            </div>
+            <div className="required">Required</div>
+        </label>
 
 
-            <label>
-                Percentage of Employed Construction Workers that are from Ohio:
-                <div className="inputWithInfo">
-                <select
-                    name="pct_employed_construction_workers"
-                    value={projectData.pct_employed_construction_workers}
+        <label>
+            Project Status is Qualified Energy Project (QEP):
+            <select
+                name="is_project_status_qep"
+                value={projectData.is_project_status_qep}
+                onChange={handleChange}
+                className="basicInputBox"
+                disabled={!isQEPEligible} 
+                style={{ backgroundColor: !isQEPEligible ? "#bababa" : "white", cursor: !isQEPEligible ? "not-allowed" : "pointer" }}
+            >
+                <option value="">Select</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+        </label>
+
+        {projectData.is_project_status_qep === "yes" && (
+            <div>
+                <br></br>
+                <label>Enter the additional QEP payment (if applicable):</label>
+                <input 
+                    type="number"
+                    name="user_specified_project_status"
+                    value={projectData.user_specified_project_status || ""}
                     onChange={handleChange}
                     className="basicInputBox"
-                >
-                    <option value="">Select</option>
-                    <option value="less_than_50">Less than 50%</option>
-                    <option value="from_50_to_59">50 to 59%</option>
-                    <option value="from_60_to_69">60 to 69%</option>
-                    <option value="from_70_to_74">70 to 74%</option>
-                    <option value="more_than_75">Greater than 75%</option>
-                </select>
+                    disabled={!isQEPEligible}
+                    style={{backgroundColor: !isQEPEligible ? "#f0f0f0" : "white"}}
+                />
+            </div>
+        )}
+
+        {projectData.uses_assumed_personal_property_valuation === "yes" && (
+            <div>
+                <br></br>
+                <label>Assumed Personal Property Valuation:</label>
+                <input 
+                    type="number"
+                    name="assumed_personal_property_valuation"
+                    value={projectData.assumed_personal_property_valuation || ""}
+                    onChange={handleChange}
+                    className="basicDataBox"
+                    readOnly
+                />
+            </div>
+        )}
+
+        <br></br>
+
+        {(projectData.uses_assumed_personal_property_valuation === "yes" || 
+            projectData.uses_assumed_personal_property_valuation === "no") && (
+                <label>Total Calculated Personal Property Valuation:
+                    <div className="inputWithInfo">
+
+                <input 
+                    type="number"
+                    name="assumed_personal_property_valuation"
+                    value={projectData.calculated_valuation}
+                    className="basicDataBox"
+                    readOnly
+                />
+
                 <div className="infoWrapper">
-                  <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
-                  <div className="infoBubble">
-                      Note that to qualify for QEP projects, a minimum of 70% of employed construction
-                      workers must be residents of Ohio.
-                  </div>
-                </div>
-                </div>
-                <div className="required">Required</div>
-            </label>
-
-
-            <label>
-                Project Status is Qualified Energy Project (QEP):
-                <select
-                    name="is_project_status_qep"
-                    value={projectData.is_project_status_qep}
-                    onChange={handleChange}
-                    className="basicInputBox"
-                    disabled={!isQEPEligible} 
-                    style={{ backgroundColor: !isQEPEligible ? "#bababa" : "white", cursor: !isQEPEligible ? "not-allowed" : "pointer" }}
-                >
-                    <option value="">Select</option>
-                    <option value="yes">Yes</option>
-                    <option value="no">No</option>
-                </select>
-            </label>
-
-            {projectData.is_project_status_qep === "yes" && (
-                <div>
-                    <br></br>
-                    <label>Enter the additional QEP payment (if applicable):</label>
-                    <input 
-                        type="number"
-                        name="user_specified_project_status"
-                        value={projectData.user_specified_project_status || ""}
-                        onChange={handleChange}
-                        className="basicInputBox"
-                        disabled={!isQEPEligible}
-                        style={{backgroundColor: !isQEPEligible ? "#f0f0f0" : "white"}}
-                    />
-                </div>
-            )}
-    
-
-            {projectData.uses_assumed_personal_property_valuation === "yes" && (
-                <div>
-                    <br></br>
-                    <label>Assumed Personal Property Valuation:</label>
-                    <input 
-                        type="number"
-                        name="assumed_personal_property_valuation"
-                        value={projectData.assumed_personal_property_valuation || ""}
-                        onChange={handleChange}
-                        className="basicDataBox"
-                        readOnly
-                    />
-                </div>
-            )}
-
-            <br></br>
-
-            {(projectData.uses_assumed_personal_property_valuation === "yes" || 
-              projectData.uses_assumed_personal_property_valuation === "no") && (
-                    <label>Total Calculated Personal Property Valuation:
-                        <div className="inputWithInfo">
-                    
-                    <input 
-                        type="number"
-                        name="assumed_personal_property_valuation"
-                        value={projectData.calculated_valuation}
-                        className="basicDataBox"
-                        readOnly
-                    />
-        
-                    <div className="infoWrapper">
-                    <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
-                        <div className="infoBubble">
-                            Calculation: {projectData.nameplate_capacity || 0} MW (Nameplate Capacity) × 
-                            ${projectData.uses_assumed_personal_property_valuation === "no" 
-                                ? (projectData.user_specified_personal_property_valuation || 0) 
-                                : projectData.assumed_personal_property_valuation} (Personal Property Valuation)
-                        </div>
+                <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
+                    <div className="infoBubble">
+                        Calculation: {projectData.nameplate_capacity || 0} MW (Nameplate Capacity) × 
+                        ${projectData.uses_assumed_personal_property_valuation === "no" 
+                            ? (projectData.user_specified_personal_property_valuation || 0) 
+                            : projectData.assumed_personal_property_valuation} (Personal Property Valuation)
                     </div>
                 </div>
-                </label>
-            )}
-        </section>
-
+            </div>
+            </label>
+        )}
+    </section>
     </>
   );
 }

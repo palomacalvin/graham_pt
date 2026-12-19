@@ -11,8 +11,6 @@ import { useEffect } from "react";
 import FooterComp from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
 
-
-
 export default function ProjectForm() {
 
   const [showResults, setShowResults] = useState(false);
@@ -22,12 +20,12 @@ export default function ProjectForm() {
     county: "",
     project_type: "Solar",
 
-    number_of_turbines: 50,
-    land_area: 700,
-    inflation_rate: 0.025,
-    discount_rate: 0.03,
-    nameplate_capacity: 100,
-    expected_useful_life: 30,
+    number_of_turbines: 50, // Update if project default assumptions change.
+    land_area: 700, // Update if project default assumptions change.
+    inflation_rate: 0.025, // Update yearly.
+    discount_rate: 0.03, // Check if update needed yearly.
+    nameplate_capacity: 100, // Update if project default assumptions change.
+    expected_useful_life: 30, // Update if project default assumptions change.
     uses_assumed_personal_property_valuation: "",
     user_specified_personal_property_valuation: 0,
     is_project_status_qep: "",
@@ -35,7 +33,7 @@ export default function ProjectForm() {
     pct_employed_construction_workers: "less_than_50", 
     county_name: "", 
     taxing_district: "",
-    assumed_personal_property_valuation: 1000000, 
+    assumed_personal_property_valuation: 1000000, // Update if project default assumptions change.
     calculated_valuation: 0,
     avg_land_market_value: 0,
     cauv_100_percent_valuation_total_acres: 0,
@@ -63,17 +61,16 @@ export default function ProjectForm() {
   });
 };
 
-
-  // Handles showing/hiding results table based on user input changes.
-  useEffect(() => {
-    setShowResults(false);
-  }, [projectData]);
+// Handles showing/hiding results table based on user input changes.
+useEffect(() => {
+  setShowResults(false);
+}, [projectData]);
 
   return (
     <div>
       <Navbar />
 
-      <div style={{ marginLeft: "1.5rem", marginTop: "2rem" }}>
+      <div className="additional-header-spacing">
           <h1 className="page-main-title">Ohio Wind & Solar Renewable Energy Tax Impacts Calculator</h1>
       </div>
 

@@ -23,12 +23,12 @@ export default function ProjectForm() {
     region: "",
     project_type: "Solar",
 
-    number_of_turbines: 50,
-    land_area: 700,
-    inflation_rate: 0.03,
-    discount_rate: 0.03,
-    nameplate_capacity: 100,
-    expected_useful_life: 30,
+    number_of_turbines: 50, // Update if project default assumptions change.
+    land_area: 700, // Update if project default assumptions change.
+    inflation_rate: 0.03, // Update yearly.
+    discount_rate: 0.03, // Check if update needed yearly.
+    nameplate_capacity: 100, // Update if project default assumptions change.
+    expected_useful_life: 30, // Update if project default assumptions change.
     county_name: "", 
     avg_land_market_value: 0,
     project_start_month: "",
@@ -73,7 +73,7 @@ export default function ProjectForm() {
     <div>
       <Navbar />
 
-      <div style={{ marginLeft: "1.5rem", marginTop: "2rem" }}>
+      <div className="additional-header-spacing">
           <h1 className="page-main-title">Nebraska Wind & Solar Renewable Energy Tax Impacts Calculator</h1>
       </div>
 

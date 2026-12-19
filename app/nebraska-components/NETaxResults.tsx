@@ -31,7 +31,6 @@ export default function NETaxResults({ projectData, taxUnits }: NETaxResultsProp
       (decimal * 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 3 }) + "%";
 
     const currentYear = new Date().getFullYear();
-
     const results = calculateNEResults(projectData, taxUnits);
 
     // Calculate year 1 sums.
@@ -54,7 +53,6 @@ export default function NETaxResults({ projectData, taxUnits }: NETaxResultsProp
           netTaxRevenue: 0
       });
   }, [results]);
-
 
   // Yearly array results.
   const totalYearlyCashFlows = useMemo(() => {
@@ -159,7 +157,6 @@ export default function NETaxResults({ projectData, taxUnits }: NETaxResultsProp
               </tr>
             ))}
 
-            {/* Final row: Sum of all units */}
             <tr className="rowHighlight">
               <td>Total (All Units)</td>
               <td>{formatCurrency(totalGrossAllUnits)}</td>
@@ -229,29 +226,27 @@ export default function NETaxResults({ projectData, taxUnits }: NETaxResultsProp
 
           <tbody>
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
                   <td>Roadway Maintenance</td>
                   <td>County</td>
-                  <td>~$11,908 per mile</td>
-                  <td>
-                      ~{Math.round((totalsByType["County"]) / 11908)} miles
-                  </td>
+                  <td>~$11,908 per mile</td> {/* Update Yearly */}
+                  <td>~{Math.round((totalsByType["County"]) / 11908)} miles</td> {/* Update Yearly */}
               </tr>
 
               <tr>
                   <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a firefighter"></img></td>
                   <td>Fire Trucks</td>
                   <td>Township</td>
-                  <td>~$1,750,000 per regular fire truck</td>
-                  <td>~{Math.round((totalsByType["Township"] || 0) / 1750000)} fire truck(s)</td>
+                  <td>~$1,750,000 per regular fire truck</td> {/* Update Yearly */}
+                  <td>~{Math.round((totalsByType["Township"] || 0) / 1750000)} fire truck(s)</td> {/* Update Yearly */}
               </tr>
 
               <tr>
                   <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/teacher.png" alt="Vector graphic of a fire truck"></img></td>
                   <td>Public School Teachers</td>
                   <td>School District</td>
-                  <td>~$80,270 per annual salary</td>
-                  <td>~{Math.round((totalsByType["School District"] || 0) / 80270)} full-time employee annual salaries</td>
+                  <td>~$80,270 per annual salary</td> {/* Update Yearly */}
+                  <td>~{Math.round((totalsByType["School District"] || 0) / 80270)} full-time employee annual salaries</td> {/* Update Yearly */}
               </tr>
           </tbody>
       </table>

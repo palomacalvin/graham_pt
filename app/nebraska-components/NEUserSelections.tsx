@@ -10,7 +10,6 @@ import type { TaxUnit } from "./NETaxTable";
 import Link from "next/link";
 import AllFieldsRequired from "@/components/AllFieldsRequired";
 
-
 interface Props {
   projectData: ProjectData;
   handleChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
@@ -20,7 +19,7 @@ interface Props {
   setTaxUnits: React.Dispatch<React.SetStateAction<TaxUnit[]>>;
 }
 
-const MAX_USEFUL_LIFE = 35;
+const MAX_USEFUL_LIFE = 35; // Update if default assumptions change.
 
 // Default tax unit definition; example for users.
 export const createDefaultTaxUnits = (): TaxUnit[] =>
@@ -34,19 +33,19 @@ export const createDefaultTaxUnits = (): TaxUnit[] =>
       i === 4 ? "Township" : 
       i === 5 ? "Special Unit" : "",
     rate:
-      i === 0 ? 0.227 :
-      i === 1 ? 0.891 :
-      i === 2 ? 0.053 :
-      i === 3 ? 0.080 :
-      i === 4 ? 0.051 :
-      i === 5 ? 0.144 : 0,
+      i === 0 ? 0.227 : // Update yearly.
+      i === 1 ? 0.891 : // Update yearly.
+      i === 2 ? 0.053 : // Update yearly.
+      i === 3 ? 0.080 : // Update yearly.
+      i === 4 ? 0.051 : // Update yearly.
+      i === 5 ? 0.144 : 0, // Update yearly.
     name:
-      i === 0 ? "Saunders County" :
-      i === 1 ? "Yutan School District (non-bond)" :
-      i === 2 ? "Yutan School District (bond)" :
-      i === 3 ? "Yutan Fire Department" :
-      i === 4 ? "Union Township" :
-      i === 5 ? "Additional Special Districts" : "",
+      i === 0 ? "Saunders County" : // Update if default locality changes.
+      i === 1 ? "Yutan School District (non-bond)" : // Update if default locality changes.
+      i === 2 ? "Yutan School District (bond)" : // Update if default locality changes.
+      i === 3 ? "Yutan Fire Department" : // Update if default locality changes.
+      i === 4 ? "Union Township" : // Update if default locality changes.
+      i === 5 ? "Additional Special Districts" : "", // Update if default locality changes.
   }));
 
 export const createClearedTaxUnits = (): TaxUnit[] =>
@@ -82,8 +81,8 @@ export default function NEUserSelections({
     const discount = (projectData.discount_rate ?? 0) * 100;
 
     const DEFAULT_PROJECT_DETAILS = {
-      inflation_rate: 0.027,
-      discount_rate: 0.03,
+      inflation_rate: 0.027, // Update yearly.
+      discount_rate: 0.03, // Check if update needed yearly.
       auto_calculate_costs: true,
     };
 
@@ -114,22 +113,21 @@ export default function NEUserSelections({
 
         setProjectData(prev => ({
             ...prev,
-            land_area: prev.nameplate_capacity * 7
+            land_area: prev.nameplate_capacity * 7 // Update multiplier if default assumptions change.
         }));
     }, [projectData.nameplate_capacity, projectData.project_type, userEditedSolarRelation]);
-    
 
     // Resets the tax unit table to default if the user clicks the reset button.
     const handleResetTaxUnits = () => {
         setTaxUnits(createDefaultTaxUnits());
     };
-    
+
     // Sets the tax unit table to cleared. Can be restored using reset to default button.
     const handleClearTaxUnits = () => {
         setTaxUnits(createClearedTaxUnits());
     };
 
-  return (
+return (
     <>
     <section>
       <h1 className="page-section-title">Project Information</h1>
@@ -179,7 +177,7 @@ export default function NEUserSelections({
                                 const newCapacity = Number(e.target.value);
 
                                 setProjectData(prev => {
-                                    const expectedAcreage = newCapacity * 7;
+                                    const expectedAcreage = newCapacity * 7; // Update multiplier if default assumptions change.
 
                                     return {
                                     ...prev,
@@ -191,8 +189,7 @@ export default function NEUserSelections({
                             className="basicInputBox"
                         />
                     </label>
-            
-                    
+
                         <label className="inputWithInfo">
                             Fenceline Acres:
                             <input
@@ -210,7 +207,7 @@ export default function NEUserSelections({
                                 <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                                 <div className="infoBubble">
                                     For solar projects, we assume 7 fenceline acres per mega-watt.
-                                </div>
+                                </div> {/* Update text if the multiplier above changes */}
                             </div>
 
                         </label>
@@ -237,7 +234,7 @@ export default function NEUserSelections({
                             setUserEditedSolarRelation(false);
                             setProjectData(prev => ({
                             ...prev,
-                            land_area: prev.nameplate_capacity * 7
+                            land_area: prev.nameplate_capacity * 7 // Update multiplier if default assumptions change.
                             }));
                         }}
                         className="inPageButton"
@@ -342,8 +339,8 @@ export default function NEUserSelections({
             </div>
 
             </>
-            )}
-            
+        )}
+
 
             <h1 className="page-section-title">Inflation Factors</h1>
 
@@ -355,7 +352,7 @@ export default function NEUserSelections({
                     <input
                         type="number"
                         step="0.01"
-                        value={projectData.inflation_rate * 100} // Displays as 2.7%
+                        value={projectData.inflation_rate * 100} // Displays as 2.7%.
                         onChange={(e) =>
                         setProjectData((prev) => ({
                             ...prev,
@@ -375,7 +372,7 @@ export default function NEUserSelections({
                         The default multiplier translates to a 3.0% average annual inflation rate. 
                         Users can override this default number and enter their own estimated 
                         average annual inflation rate multiplier if they prefer.
-                    </div>
+                    </div> {/* Update text if the inflation rate changes */}
                 </div>
             </div>
         </label>
@@ -402,7 +399,7 @@ export default function NEUserSelections({
                         <a style={{ textDecoration: "underline" }} target="_blank" href="https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.85-3273-38.pdf">FEMP guidelines for analyzing renewable energy projects for federal agencies</a>.
                         Users can override this default rate and enter their own estimated 
                         discount rate if they prefer.
-                    </div>
+                    </div> {/* Update text if the discount rate changes */}
                 </div>
             </div>
             </label>
@@ -419,7 +416,7 @@ export default function NEUserSelections({
         </section>
 
         <section>
-        
+
         <br></br>
         <label>
                 Expected useful economic life of project (years):
@@ -429,7 +426,7 @@ export default function NEUserSelections({
                         step="1"
                         min={1}
                         max={MAX_USEFUL_LIFE}
-                        value={projectData.expected_useful_life ?? 30}
+                        value={projectData.expected_useful_life ?? 30} // Update if default project lifespan changes.
                     onChange={(e) => {
                         let value = parseInt(e.target.value, 10) || 1;
 
@@ -448,7 +445,7 @@ export default function NEUserSelections({
                         <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                         <div className="infoBubble">
                             Note: This calculator can only calculate revenues up to 35 years.
-                        </div>
+                        </div> {/* Update if the maximum lifespan changes */}
                     </div>
                 </div>
             </label>
@@ -464,7 +461,7 @@ export default function NEUserSelections({
             <br></br>
 
             <label>Anticipated start date of project:</label>
-                <div style={{ display: "flex", gap: "30px", marginBottom: "20px" }}>
+                <div>
                     <select
                     name="project_start_month"
                     value={projectData.project_start_month}
@@ -520,7 +517,7 @@ export default function NEUserSelections({
                 <>
                     <br></br>
                     <label>
-                        
+
                     Enter manual market value ($/acre):
                     <input
                         type="number"
@@ -575,7 +572,7 @@ export default function NEUserSelections({
 
             <h1 className="page-section-title">Taxing Units</h1>
 
-            <p style={{ borderLeft: "4px solid #d9534f", paddingLeft: "1rem", margin: "1rem 0", backgroundColor: "#fffdfd"}}>
+            <p className="required-small">
                 This field is required.
             </p>
 
@@ -629,11 +626,9 @@ export default function NEUserSelections({
                     <br></br>
 
                     <TaxTable taxUnits={taxUnits} setTaxUnits={setTaxUnits} />
-
                 </>
             )}
         </section>
-
     </>
   );
 }

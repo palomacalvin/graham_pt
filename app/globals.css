@@ -276,6 +276,13 @@ label {
   padding-left: 0.45rem;
 }
 
+.required-small {
+  border-left: 4px solid #d9534f !important;
+  padding-left: 1rem !important; 
+  margin: 1rem 0 !important; 
+  background-color: #fffdfd !important;
+}
+
 .optional {
   color: #7a7a7a;
   font-style: italic;
