@@ -35,6 +35,7 @@
   }
 }
 
+/* Standard styling */
 body {
   background: var(--background);
   color: var(--foreground);
@@ -70,8 +71,7 @@ h3 {
   font-weight: 200;
 }
 
-
-.formTemplate {
+.form-template {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -81,6 +81,7 @@ h3 {
   flex-wrap: wrap;
 }
 
+/* Basic components */
 .basicButton {
   background-color: #0075bc;
   color: #ffffff;
@@ -99,7 +100,7 @@ h3 {
   transition: 0.3s;
 }
 
-.basicTextBlock {
+/* .basicTextBlock {
   padding-top: 2rem;
   font-size: 1.25rem;
   color: #231f20;
@@ -107,16 +108,16 @@ h3 {
   padding-right: 3rem;
   padding-bottom: 1rem;
   line-height: 2.5rem;
-}
+} */
 
-.basicCheckBox {
+/* .basicCheckBox {
   accent-color: #0075bc;
   margin: 1rem;
   size: 8vh;
   width: 20px;
   height: 20px;
   vertical-align: middle;
-}
+} */
 
 .basicInputBox {
   border: 1px, solid, #231f20;
@@ -165,14 +166,6 @@ h3 {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* .basicTableHighlight th {
-  background-color: #ccebff;
-  font-weight: bold;
-  text-align: left;
-  font-family: Arial, Helvetica, sans-serif;
-} */
-
-
 /* Table visual improvements */
 .table-container {
   width: 100%;
@@ -198,6 +191,8 @@ h3 {
   background: #f4f4f4;
 }
 
+
+/* Standard styling */ 
 ul {
   list-style-type: disc;
   margin-left: 1.5rem;
@@ -213,6 +208,7 @@ label {
   margin-bottom: 0.75rem;
 }
 
+/* Additional styling */
 .basicLinkText {
   color: #0075bc;
 }
@@ -255,7 +251,6 @@ label {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-
 .basicFormList ol {
   list-style: decimal;
   margin-left: 1.5rem;
@@ -272,11 +267,11 @@ label {
   padding-left: 0.5rem;
 }
 
-.required_alt {
+/* .required_alt {
   padding-left: 0.45rem;
-}
+} */
 
-.required-small {
+.requiredSmall {
   border-left: 4px solid #d9534f !important;
   padding-left: 1rem !important; 
   margin: 1rem 0 !important; 
@@ -295,8 +290,6 @@ label {
   gap: 0.5rem;
   position: relative;
 }
-
-
 
 .infoWrapper {
   display: inline-flex;
@@ -373,8 +366,7 @@ label {
   transition: 0.3s;
 }
 
-
-.basicBox {
+/* .basicBox {
   margin: 3rem;
   background-color: #c4e8ff;
   color: #231f20;
@@ -402,8 +394,7 @@ label {
   margin-bottom: 1rem;
   font-size: 1.15rem;
   font-weight: 550;
-}
-
+} */
 
 /* OLD STYLING */
 .warning {
@@ -420,7 +411,6 @@ label {
   width: 30px;
   height: 30px;
 }
-
 
 /* NEW ALERT STYLING */
 .warning-alert-box {
@@ -456,7 +446,6 @@ label {
 }
 
 /***************************/
-
 .adjustedInfoIcon {
     position: relative;
     top: 7px;
@@ -499,7 +488,6 @@ h2.contact {
 .subtractive-text {
   color: red;
 }
-
 
 /* Improved formatting. */
 .home-page-wrapper {
@@ -629,7 +617,7 @@ h2.contact {
     flex-direction: column;
     align-items: flex-start;
   }
-  
+
   .page-main-title {
     font-size: 2rem;
   }

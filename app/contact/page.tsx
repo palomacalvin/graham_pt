@@ -40,7 +40,7 @@ export default function ContactPage() {
           <br></br>
 
           <p>
-            To learn more about the project, click to{" "}
+            To learn more about the project, {" "}
             <a 
               target="_blank" 
               rel="noopener noreferrer"

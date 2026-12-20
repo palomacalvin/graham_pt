@@ -19,7 +19,7 @@ export default function ReferencesPage() {
         <div className="info-callout-box">
           <p>
             On this page, download updated information briefs for the project. You can also find
-            the same briefs by clicking to visit the{" "}
+            the same briefs by visiting the{" "}
             <a 
               target="_blank" 
               rel="noopener noreferrer"
@@ -58,7 +58,7 @@ export default function ReferencesPage() {
             href="/illinois/Illinois-Property-Tax-Final.pdf"
             download="Illinois-Policy-Brief.pdf"
           >
-            Click to download the Illinois policy brief
+            Download the Illinois policy brief
           </a>
         </div>
 
@@ -200,15 +200,154 @@ export default function ReferencesPage() {
             href="/indiana/Indiana-Property-Tax-Final.pdf"
             download="Indiana-Policy-Brief.pdf"
           >
-            Click to download the Indiana policy brief
+            Download the Indiana policy brief
           </a>
         </div>
 
         <div>
-          <ol>
-            <li>
+          <ol className="ref-list">
 
+            <li>
+              Barry Wood, “2024 Solar Land Base Rates,” memorandum, Indiana Department of Local Government Finance, December 7, 2023, {" "}
+              <a target="_blank" href="https://www.in.gov/dlgf/files/2023-memos/231207-Wood-Memo-2024-Solar-Land-Base-Rates-.pdf"
+              className="contactPageLink"> https://www.in.gov/dlgf/files/2023-memos/231207-Wood-Memo-2024-Solar-Land-Base-Rates-.pdf</a>.
             </li>
+
+            <li>
+              Barry Wood, “Assessing Renewable Energy,” presentation, Indiana Department of Local Government Finance, August 1, 2021, {" "}
+              <a target="_blank" href="https://www.in.gov/dlgf/files/2021-presentations/210801-Wood-Presentation-Assessing-Renewable-Energy.pdf"
+              className="contactPageLink"> https://www.in.gov/dlgf/files/2021-presentations/210801-Wood-Presentation-Assessing-Renewable-Energy.pdf</a>.
+            </li>
+
+            <li>
+              "Circuit Breaker Overview," presentation, Indiana Department of Local Government Finance, April 21, 2021, {" "}
+              <a target="_blank" href="https://www.in.gov/dlgf/files/210421-Van-Dorp-Presentation-Circuit-Breaker.pdf"
+              className="contactPageLink"> https://www.in.gov/dlgf/files/210421-Van-Dorp-Presentation-Circuit-Breaker.pdf</a>.
+            </li>
+
+            <li>
+              Indiana Department of Local Government Finance, "About Us" {" "}
+              <a target="_blank" href="https://www.in.gov/dlgf/about-us/"
+              className="contactPageLink"> https://www.in.gov/dlgf/about-us/</a>.
+            </li>
+
+            <li>
+              Fred Van Dorp and David Marusarz, “Maximum Levies in Practice,” Indiana Department of Local Government Finance, {" "}
+              <a target="_blank" href="https://www.in.gov/dlgf/files/2023-presentation/230419-VanDorp-Marusarz-Presentation-Maximum-Levies-in-Practice.pdf"
+              className="contactPageLink"> https://www.in.gov/dlgf/files/2023-presentation/230419-VanDorp-Marusarz-Presentation-Maximum-Levies-in-Practice.pdf</a>.
+            </li>
+
+            <li>
+              Indiana Department of Local Government Finance, “Reports and Data,” accessed June 18, 2024, {" "}
+              <a target="_blank" href="https://www.in.gov/dlgf/reports-and-da-ta/reports/"
+              className="contactPageLink"> https://www.in.gov/dlgf/reports-and-da-ta/reports/</a>.
+            </li>
+
+            <li>
+              Indiana Department of Local Government Finance, “Referendum Information,” {" "}
+              <a target="_blank" href="https://www.in.gov/dlgf/referendum-information/"
+              className="contactPageLink"> https://www.in.gov/dlgf/referendum-information/</a>.
+            </li>
+
+            <li>
+              Barry Wood, “Assessing Renewable Energy,” presentation, Indiana Department of Local Government Finance, August 1, 2021, {" "}
+              <a target="_blank" href="https://www.in.gov/dlgf/files/2021-presentations/210801-Wood-Presentation-Assessing-Renewable-Energy.pdf"
+              className="contactPageLink"> https://www.in.gov/dlgf/files/2021-presentations/210801-Wood-Presentation-Assessing-Renewable-Energy.pdf</a>.
+            </li>
+
+            <li>
+              Indiana Department of Local Government Finance, “Real Property Assessment Guidelines, Chapter 2,” {" "}
+              <a target="_blank" href="https://www.in.gov/dlgf/files/2021-assessment-guidelines/Chapter-2.pdf"
+              className="contactPageLink"> https://www.in.gov/dlgf/files/2021-assessment-guidelines/Chapter-2.pdf</a>.
+            </li>
+
+            <li>
+              Interview with municipal tax advisor, 4/17/24.
+            </li>
+
+            <li>
+              Barry Wood, “2024 Solar Land Base Rates,” memorandum, Indiana Department of Local Government Finance, December 7, 2023, {" "}
+              <a target="_blank" href="https://www.in.gov/dlgf/files/2023-memos/231207-Wood-Memo-2024-Solar-Land-Base-Rates-.pdf"
+              className="contactPageLink"> https://www.in.gov/dlgf/files/2023-memos/231207-Wood-Memo-2024-Solar-Land-Base-Rates-.pdf</a>.
+            </li>
+
+            <li>
+              Guidance from solar developer, 12/13/2024.
+            </li>
+
+            <li>
+              Indiana Department of Local Government Finance, “Chapter 2: Assessing Property for Property Taxes,” in Assessing Property for Property Taxes: Indiana Assessor’s Manual, {" "}
+              <a target="_blank" href="https://www.in.gov/dlgf/files/bk1ch2-4.pdf"
+              className="contactPageLink"> https://www.in.gov/dlgf/files/bk1ch2-4.pdf</a>.
+            </li>
+
+            <li>
+              Daniel Shackle, “Agland Base Rate,” memorandum, Indiana Department of Local Government Finance, December 29, 2023, {" "}
+              <a target="_blank" href="https://www.in.gov/dlgf/files/2023-memos/231229-Wood-Memo-Agland-Base-Rate.pdf"
+              className="contactPageLink"> https://www.in.gov/dlgf/files/2023-memos/231229-Wood-Memo-Agland-Base-Rate.pdf</a>.
+            </li>
+
+            <li>
+              National Renewable Energy Laboratory, “Solar Installed System Cost Analysis”, National Renewable Energy Laboratory, accessed June 24, 2024, {" "}
+              <a target="_blank" href="https://www.nrel.gov/solar/market-research-analysis/solar-installed-system-cost.html"
+              className="contactPageLink"> https://www.nrel.gov/solar/market-research-analysis/solar-installed-system-cost.html</a>.
+            </li>
+
+            <li>
+              Lawrence Berkeley National Laboratory, “Land-Based Wind Market Report: 2023 Edition”, Lawrence Berkeley National Laboratory, August 2023, {" "}
+              <a target="_blank" href="https://www.energy.gov/sites/default/files/2023-08/land-based-wind-market-report-2023-edition.pdf"
+              className="contactPageLink"> https://www.energy.gov/sites/default/files/2023-08/land-based-wind-market-report-2023-edition.pdf</a>.
+            </li>
+
+            <li>
+              Larry DeBoer, “Solar Energy Projects and Property Taxes,” Purdue University Extension, February 2023, {" "}
+              <a target="_blank" href="https://extension.purdue.edu/news/2023/02/solar-energy-projects-and-property-taxes.html"
+              className="contactPageLink"> https://extension.purdue.edu/news/2023/02/solar-energy-projects-and-property-taxes.html</a>.
+            </li>
+
+            <li>
+              Barry Wood, “General Instructions for Filing Utility Ad Val Tax Returns,” memorandum, Indiana Department of Local Government Finance, November 15, 2023, {" "}
+              <a target="_blank" href="https://www.in.gov/dlgf/files/231115-Wood-Memo-General-Instructions-for-Filing-Utility-Ad-Val-Tax-Returns.pdf"
+              className="contactPageLink"> https://www.in.gov/dlgf/files/231115-Wood-Memo-General-Instructions-for-Filing-Utility-Ad-Val-Tax-Returns.pdf</a>.
+            </li>
+
+            <li>
+              Guidance from local community partner, 1/15/25.
+            </li>
+
+            <li>
+              Indiana Department of Revenue, “Departmental “Notice #1”, December, 2023, {" "}
+              <a target="_blank" href="https://www.in.gov/dor/files/dn01.pdf"
+              className="contactPageLink"> https://www.in.gov/dor/files/dn01.pdf</a>.
+            </li>
+
+            <li>
+              Larry DeBoer, “NextERA Technical Appendix B”, September 2022, {" "}
+              <a target="_blank" href="https://pcrd.purdue.edu/wp-content/themes/pcrd/repo-files/nextera-technical-appendix-b-final.pdf"
+              className="contactPageLink"> https://pcrd.purdue.edu/wp-content/themes/pcrd/repo-files/nextera-technical-appendix-b-final.pdf</a>.
+            </li>
+
+            <li>
+              Hermawan. (n.d.). Road. In The Noun Project. Retrieved from {" "}
+              <a target="_blank" href="https://thenounproject.com/search/icons/?q=road"
+              className="contactPageLink"> https://thenounproject.com/search/icons/?q=road</a>.
+            </li>
+
+            <li>
+              Baruch Feigenbaum, Truong Bui, Jay Derr, Thuy Nguyen, and Nicholas Montano, “28th Annual Highway Report,” Reason Foundation, March 2025, {" "}
+              <a target="_blank" href="https://a8d50b36.delivery.rocketcdn.me/wp-content/uploads/28th-annual-highway-report.pdf"
+              className="contactPageLink"> https://a8d50b36.delivery.rocketcdn.me/wp-content/uploads/28th-annual-highway-report.pdf</a>.
+            </li>
+
+            <li>
+              United States Bureau of Labor Statistics, “May 2023 State Occupational Employment and Wage Estimates: Indiana,” May 2023, {" "}
+              <a target="_blank" href="https://www.bls.gov/oes/2023/may/oes_in.htm"
+              className="contactPageLink"> https://www.bls.gov/oes/2023/may/oes_in.htm</a>; United States Bureau of Labor Statistics, 
+              “EMPLOYER COSTS FOR EMPLOYEE COMPENSATION – JUNE 2025,” September 12 2025, 
+              <a target="_blank" href="https://www.bls.gov/news.release/pdf/ecec.pdf"
+              className="contactPageLink"> https://www.bls.gov/news.release/pdf/ecec.pdf</a>;
+            </li>
+
           </ol>
         </div>
       </section>
@@ -225,7 +364,7 @@ export default function ReferencesPage() {
             href="/iowa/Iowa-Property-Tax-Final.pdf"
             download="Iowa-Policy-Brief.pdf"
           >
-            Click to download the Iowa policy brief
+            Download the Iowa policy brief
           </a>
       </div>
 
@@ -540,7 +679,7 @@ export default function ReferencesPage() {
             href="/michigan/Michigan-Property-Tax-Final.pdf"
             download="Michigan-Policy-Brief.pdf"
           >
-            Click to download the Michigan policy brief
+            Download the Michigan policy brief
           </a>
       </div>
 
@@ -818,7 +957,7 @@ export default function ReferencesPage() {
             href="/minnesota/Minnesota-Property-Tax-Final.pdf"
             download="Minnesota-Policy-Brief.pdf"
           >
-            Click to download the Minnesota policy brief
+            Download the Minnesota policy brief
           </a>
       </div>
 
@@ -988,7 +1127,7 @@ export default function ReferencesPage() {
             href="/nebraska/Nebraska-Property-Tax-Final.pdf"
             download="Nebraska-Policy-Brief.pdf"
           >
-            Click to download the Iowa policy brief
+            Click Dhe Iowa policy brief
           </a>
       </div>
 
@@ -1348,7 +1487,7 @@ export default function ReferencesPage() {
               href="/ohio/Ohio-Property-Tax-Final.pdf"
               download="Ohio-Policy-Brief.pdf"
             >
-              Click to download the Ohio policy brief
+              Download the Ohio policy brief
             </a>
         </div>
 
@@ -1637,7 +1776,7 @@ export default function ReferencesPage() {
             href="/wisconsin/Wisconsin-Property-Tax-Final.pdf"
             download="Wisconsin-Policy-Brief.pdf"
           >
-            Click to download the Wisconsin policy brief
+            Download the Wisconsin policy brief
           </a>
       </div>
 

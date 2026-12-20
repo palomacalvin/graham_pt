@@ -27,7 +27,7 @@ export default function ILHome() {
           />
         </div>
 
-        <div className="formTemplate">
+        <div className="form-template">
           <button
             onClick={() => navigate("button")}
             className="basicButton"

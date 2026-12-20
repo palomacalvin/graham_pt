@@ -572,7 +572,7 @@ return (
 
             <h1 className="page-section-title">Taxing Units</h1>
 
-            <p className="required-small">
+            <p className="requiredSmall">
                 This field is required.
             </p>
 

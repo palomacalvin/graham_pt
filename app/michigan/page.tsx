@@ -29,7 +29,7 @@ export default function Home() {
             />
         </div>
 
-        <div className="formTemplate">
+        <div className="form-template">
           <button
             onClick={() => chooseType("wind")}
             className="basicButton"

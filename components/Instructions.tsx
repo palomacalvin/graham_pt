@@ -59,7 +59,7 @@ export default function Instructions ( {state}: { state: string } ) {
                 href={`/${state.toLowerCase()}/${fileName}`}
                 download={`${state}-Policy-Brief.pdf`}
             >
-                Click to download the policy brief
+                Download the policy brief
             </a>
 
         </div>

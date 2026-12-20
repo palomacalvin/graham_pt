@@ -18,7 +18,7 @@ export default function WIHome() {
       <main className="landing-container">
 
         <div className="intro-header-block intro-header-block-text">
-          
+
           <h1 className="page-main-title">Wisconsin</h1>
             <img
               src="/photos-logos/EPCstacked.png"
@@ -27,7 +27,7 @@ export default function WIHome() {
             />
         </div>
 
-        <div className="formTemplate">
+        <div className="form-template">
           <button
             onClick={() => navigate("button")}
             className="basicButton"

@@ -27,7 +27,7 @@ export default function ILHome() {
           />
         </div>
 
-        <div className="formTemplate">
+        <div className="form-template">
           <button
             onClick={() => navigate("button")}
             className="basicButton"
@@ -102,7 +102,7 @@ export default function ILHome() {
               landing page
             </a>{" "}
             or{" "}
-            <a className="accent-link" href="/illinois/Illinois-Property-Tax-Final.pdf" download="Illinois-Policy-Brief.pdf">
+            <a className="accent-link" href="/indiana/Indiana-Property-Tax-Final.pdf" download="Indiana-Policy-Brief.pdf">
               download the policy brief
             </a>{" "}
             for more information.

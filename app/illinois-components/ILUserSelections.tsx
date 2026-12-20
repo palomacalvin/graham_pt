@@ -8,7 +8,6 @@ import { useEffect } from "react";
 import TaxTable, { TaxUnit } from "./ILTaxTable";
 import AllFieldsRequired from "@/components/AllFieldsRequired";
 
-
 interface Props {
     projectData: ProjectData;
     handleChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;

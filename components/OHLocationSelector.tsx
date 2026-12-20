@@ -220,7 +220,7 @@ export default function LocationSelector({
     </div>
 
     <br></br>
-      
+
     <div className="info-callout-box">
       <p>
         Note that the <strong>County Average Land Market Value (CAUV) </strong> defaults are determined based on the county
