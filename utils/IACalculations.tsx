@@ -41,10 +41,10 @@ export function agLandCalculations(
   dbCounties: IowaAgValueCounty[], 
   projectData: ProjectData
 ): { allCounties: CalculatedAgCounty[]; selectedCountyData: CalculatedAgCounty | null } {
-  
+
   const projectLandArea = Number(projectData.land_area || 0);
-  
-  // Use custom CSR2 value if user checked "no" to county average, otherwise fall back to county data
+
+  // Use custom CSR2 value if user checked "no" to county average, otherwise fall back to county data.
   const userCsrTarget = projectData.use_county_avg_csr2s === "no" 
     ? Number(projectData.county_avg_csr2s || 0) 
     : null;
@@ -58,12 +58,12 @@ export function agLandCalculations(
 
     const targetValueAgLand = acres * productivity;
     const estimatedTotalCsrPoints = acres * avgCsr;
-    
+
     const dollarsPerCsrPoint = estimatedTotalCsrPoints > 0 
       ? targetValueAgLand / estimatedTotalCsrPoints 
       : 0;
 
-    // Determine whether to use the county default CSR or the user's custom override value
+    // Determine whether to use the county default CSR or the user's custom override value.
     const finalCsrValueUsed = userCsrTarget !== null ? userCsrTarget : avgCsr;
 
     // Total Project Land Assessed Value calculation
@@ -85,8 +85,6 @@ export function agLandCalculations(
 
   return { allCounties, selectedCountyData };
 }
-
-
 
 export function generateSolarTaxResults({
   projectData,
@@ -119,11 +117,11 @@ export function generateSolarTaxResults({
   console.log("Chosen County Land Assessed Value:", land_assessed_value);
 
   // Total Replacement Tax Revenue:
-  const generation_tax = electricity_generated_annually * 1000 * 0.0006;
+  const generation_tax = electricity_generated_annually * 1000 * 0.0006; // Check if update needed yearly.
   console.log("Generation Tax:", generation_tax);
 
   // Delivery tax.
-  const delivery_tax_rate = projectData.delivery_tax_rate_per_kwh ?? 0.0001;
+  const delivery_tax_rate = projectData.delivery_tax_rate_per_kwh ?? 0.0001; // Check if update needed yearly.
   const proportion_sold_fraction = Number(projectData.proportion_electricity_sold_to_utility ?? 100) / 100;
   const delivery_tax = (1 - proportion_sold_fraction) * electricity_generated_annually * delivery_tax_rate * 1000;
   console.log("Delivery Tax:", delivery_tax, delivery_tax_rate);
@@ -172,7 +170,7 @@ export function generateSolarTaxResults({
   const cityRow = dbCityData.find((c: any) => {
     const dbCounty = (c.county_name || c.County || "").toString().trim().toUpperCase();
     const dbCity = (c.city_name || c.City || "").toString().trim().toUpperCase();
-    
+
     return dbCounty === userCounty && dbCity === selectedCityName;
   });
 
@@ -182,21 +180,12 @@ export function generateSolarTaxResults({
   const cityMills = isCity && cityRow 
     ? Number(cityRow.regular_without_ag || 0)
     : 0;
-  
+
   // Gets school district data from state.
   const schoolMills = Number((projectData as any).school_total_rate || 0);
 
   // Calculates total mills based on the above data.
   const total_mills = countyBaseMills + countyRuralMills + cityMills + schoolMills;
-
-    // console.log(`Math Check: Base(${countyBaseMills}) + Rural(${countyRuralMills}) + City(${cityMills}) + School(${schoolMills}) = Total(${total_mills})`);
-
-    // // Console logs for accuracy checks.
-    // console.log("--- DATABASE CHECK ---");
-    // console.log("dbCounties Length:", dbCounties.length);
-    // console.log("dbCountyTaxData Length:", dbCountyTaxData.length);
-    // console.log("dbCityData Length:", dbCityData.length);
-    // console.log("User Selection:", { userCounty, userCityOrDistrict });
 
 // Display formatting.
 const millageRows = [
@@ -211,7 +200,7 @@ const millageRows = [
     {
       jurisdiction: "County Additional Rural Rate",
       name: isRural ? (countyRow ? countyRow.county_name.toUpperCase() : userCounty) : "—",
-      mills: isRural ? countyRuralMills : 0, // Fix: Zero out if urban
+      mills: isRural ? countyRuralMills : 0,
       taxRate: isRural ? countyRuralMills / 10 : 0,
       distributionPercent: (isRural && total_mills > 0) ? (countyRuralMills / total_mills) * 100 : 0,
       previousRevenue: isRural ? land_assessed_value * (countyRuralMills / 1000) : 0
@@ -236,26 +225,6 @@ const millageRows = [
 
   const total_previous_revenue = millageRows.reduce((sum, r) => sum + r.previousRevenue, 0);
   const total_distribution_percent = millageRows.reduce((sum, r) => sum + r.distributionPercent, 0);
-
-  // ========================================================== //
-  //                   CONSOLE VALIDATION                       //
-  // ========================================================== //
-
-  // console.log("\n--- JURISDICTIONAL MILLAGE TABLE ---");
-  // console.table(
-  //   millageRows.map((r) => ({
-  //     Jurisdiction: r.jurisdiction,
-  //     Name: r.name || "—",
-  //     Mills: r.mills.toFixed(5),
-  //     "Tax Rate": `${(r.mills / 10).toFixed(2)}%`,
-  //     "Replacement Tax Distribution %": `${Math.round(r.distributionPercent)}%`,
-  //     "Previous Real Property Tax Revenue": r.previousRevenue.toLocaleString("en-US", {
-  //       style: "currency",
-  //       currency: "USD",
-  //       maximumFractionDigits: 0,
-  //     }),
-  //   }))
-  // );
 
    // ========================================================== //
   //                 TAX REVENUE BY UNIT                        //
@@ -294,27 +263,6 @@ const millageRows = [
       currency: "USD",
       minimumFractionDigits: 2,
     });
-
-
-  // Console check for accuracy.
-  // console.log("\n--- TAX REVENUE BY UNIT TABLE ---");
-  // console.table(
-  //   taxRevenueRows.map((r) => ({
-  //     Jurisdiction: r.jurisdiction,
-  //     Name: r.name || "—",
-  //     Generation: formatCurr(r.generation),
-  //     Delivery: formatCurr(r.delivery),
-  //     Transmission: formatCurr(r.transmission),
-  //     Total: formatCurr(r.total),
-  //   }))
-  // );
-
-  // console.log("TAX REVENUE BY UNIT TOTALS:", {
-  //   "Total Generation": formatCurr(total_unit_generation),
-  //   "Total Delivery": formatCurr(total_unit_delivery),
-  //   "Total Transmission": formatCurr(total_unit_transmission),
-  //   "Grand Total": formatCurr(total_unit_revenue),
-  // });
 
   return {
     electricity_generated_annually,
@@ -373,7 +321,7 @@ export function generateWindTaxResults({
   const cityRow = dbCityData.find((c: any) => {
     const dbCounty = (c.county_name || c.County || "").toString().trim().toUpperCase();
     const dbCity = (c.city_name || c.City || "").toString().trim().toUpperCase();
-    
+
     return dbCounty === userCounty && dbCity === selectedCityName;
   });
 
@@ -383,7 +331,7 @@ export function generateWindTaxResults({
   const cityMills = isCity && cityRow 
     ? Number(cityRow.regular_without_ag || 0) // Use ONLY the Ag levy column
     : 0;
-  
+
   // Gets school district data from state.
   const schoolMills = Number((projectData as any).school_total_rate || 0);
 
@@ -430,31 +378,10 @@ const millageRows = [
   ];
 
   const total_distribution_percent = millageRows.reduce((sum, r) => sum + r.distributionPercent, 0);
-
-  // ========================================================== //
-  //                   CONSOLE VALIDATION                       //
-  // ========================================================== //
-
-  // console.log("\n--- JURISDICTIONAL MILLAGE TABLE ---");
-  // console.table(
-  //   millageRows.map((r) => ({
-  //     Jurisdiction: r.jurisdiction,
-  //     Name: r.name || "—",
-  //     Mills: r.mills.toFixed(5),
-  //     "Tax Rate": `${(r.mills / 10).toFixed(2)}%`,
-  //     "Replacement Tax Distribution %": `${Math.round(r.distributionPercent)}%`,
-  //   }))
-  // );
-
-   // ============================================================= //
-   // Taxable Value Schedule for Special Valuation of Wind Projects //
-   // ============================================================= //
-
-
   const lifespan = Number(projectData.expected_useful_life || 30);
   
   // Iowa Special Valuation multipliers.
-  const multipliers = [0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30];
+  const multipliers = [0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30]; // Check if update needed yearly.
 
   const valuationSchedule = Array.from({ length: lifespan }, (_, i) => {
     const year = i + 1;
@@ -469,9 +396,6 @@ const millageRows = [
       taxableValue
     };
   });
-
-  // console.log("\n--- WIND SPECIAL VALUATION SCHEDULE ---");
-  // console.table(valuationSchedule.slice(0, 10)); 
 
   return {
     millageRows,

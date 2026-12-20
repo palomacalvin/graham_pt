@@ -39,7 +39,6 @@ interface Municipality {
 
 interface Props {
   stateName: string;
-
   onSelectCounty?: (county: County | null) => void;
   onSelectMunicipality?: (municipality: Municipality | null) => void;
   onSelectCity?: (municipality: Municipality | null) => void;

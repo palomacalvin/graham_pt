@@ -12,7 +12,7 @@ export default function Instructions ( {state}: { state: string } ) {
         <div className="landing-body-text">
 
         <div className="info-callout-box" style={{marginBottom: "0"}}>
-            
+
                 <p><strong>About this resource</strong></p>
                 This calculator is a resource for community members, local government officials, researchers, and others to 
                 estimate the property tax implications of renewable energy projects in a specific jurisdiction. You can use 
@@ -27,7 +27,7 @@ export default function Instructions ( {state}: { state: string } ) {
                 <br></br>
                 <br></br>
                 Go to the <a className="accent-link" href="https://graham.umich.edu/project/renewable-energy-tax-impacts">project landing page</a> to get more resources and read our policy briefs.
-           
+
             <div className="about-section-divider">
             <p>
                 <p><strong>Instructions</strong></p>
@@ -61,12 +61,9 @@ export default function Instructions ( {state}: { state: string } ) {
             >
                 Click to download the policy brief
             </a>
-            
-        </div>
 
         </div>
-
+        </div>
         </main>
-
     )
 }

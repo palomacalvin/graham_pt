@@ -133,8 +133,8 @@ export interface TaxOffsetResultWithAbatement extends TaxOffsetResult {}
 // 13-year Pool 4 True Tax percentages.
 const POOL_4_TRUE_TAX_PCT = [0.40, 0.60, 0.63, 0.54, 0.46, 0.40, 0.34, 0.29, 0.25, 0.21, 0.15, 0.10, 0.10, 0.10,
   0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10
-];
-const STATEWIDE_AGRICULTURAL_BASELINE_ASSESSED_VALUE = 2120;
+]; // Check if update needed yearly.
+const STATEWIDE_AGRICULTURAL_BASELINE_ASSESSED_VALUE = 2120; // Update yearly.
 
 // Default units for the Abatement Schedule Table.
 const DEFAULT_ABATEMENT_UNITS: AbatementUnit[] = Array.from({ length: 10 }, (_, i) => ({
@@ -178,7 +178,7 @@ export function calculateNewTaxRates(
 
     for (let yr = 0; yr < yearsCount; yr++) {
       const projAV = projectAvSchedule[yr] || 0; // The project's assessed value by year.
-      
+
       // If the target fund is missing a levy / has an invalid rate, push null (will render as "-").
       if (certifiedLevy <= 0 || baseNetAV <= 0 || baseTaxRate <= 0) {
         newRatesByYear.push(null);
@@ -260,7 +260,7 @@ export function calculateTaxBaseImpact(
     for (let yr = 0; yr < yearsCount; yr++) {
       const projAV = projectAvSchedule[yr] || 0;
       const expandedAV = baseNetAV + projAV;
-      
+
       expandedPaymentByYear.push(expandedAV);
       totalExpandedNetAVByYear[yr] += expandedAV;
 
@@ -299,11 +299,11 @@ export function calculateSchedule(
   // and default assumptions.
   const totalInvestment = projectData?.total_investment ?? 337500000;
   const pctInvestmentUDP = projectData?.pct_investment_udp ?? 0.95;
-  
+
   // Calculate total UDP, real property improvements for each fund.
   const totalUDP = totalInvestment * pctInvestmentUDP;
   const realPropertyImprovements = totalInvestment * (1 - pctInvestmentUDP);
-  
+
   // Set assumed/selected real property assessment ratio, state credit gross additions, and depreciation floor.
   const realPropertyAssessmentRatio = projectData?.real_property_assessment_ratio ?? 0.50;
   const stateCreditGrossAdditions = projectData?.state_credit_gross_additions ?? 0.60;
@@ -313,7 +313,7 @@ export function calculateSchedule(
   let currentImprovement = realPropertyAssessmentRatio * realPropertyImprovements;
   let currentLandValue = (projectData?.land_area || 0) * ((projectData?.land_assessed_value || 0) - STATEWIDE_AGRICULTURAL_BASELINE_ASSESSED_VALUE);
 
-  const annualGrowthRate = 0.025;
+  const annualGrowthRate = 0.025; // Check if update needed yearly.
 
   // Calculate depreciation over time.
   let runningCumulativeDepreciation = 0;
@@ -492,7 +492,6 @@ export function calculateTaxOffsetForCommunity(
         continue;
       }
 
-      // Calculate the offset.
       const rateDiff = baseRate - newRate;
       const offsetValue = baseNetAV * rateDiff;
       const roundedOffset = Math.round(offsetValue);

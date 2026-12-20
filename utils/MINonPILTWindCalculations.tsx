@@ -1,7 +1,6 @@
 import { ProjectData } from "@/types/MIWindProject";
 import { MIMultiplicationFactors } from "@/types/MIMultiplicationFactors";
 
-
 // Data structure for the yearly revenue calculations.
 interface YearlyRevenueResult {
   year: number;
@@ -38,7 +37,7 @@ export function generateIPPYearlyRevenue(
     pre_interface_cost: number,
     turbine_tcv: number,
     factors4565: MIMultiplicationFactors[],
-    years = 30
+    years = 30 // Update if default lifespan changes.
 ): YearlyRevenueResult[] {
 
     return factors4565.slice(0, years).map((factor, index) => {
@@ -63,13 +62,12 @@ export function generateIPPYearlyRevenue(
 
 // Calculate turbine true cash values.
 export function calculateTurbineTCV(projectData: ProjectData) {
-
   const turbine_values = {
-    "1.5": 43600,
-    "1.65": 47900,
-    "2": 58100,
-    "2.2": 64000,
-    "2.5+": 72700,
+    "1.5": 43600, // Update yearly.
+    "1.65": 47900, // Update yearly.
+    "2": 58100, // Update yearly.
+    "2.2": 64000, // Update yearly.
+    "2.5+": 72700, // Update yearly.
   };
 
   const turbine_tcv =
@@ -83,7 +81,6 @@ export function calculateTurbineTCV(projectData: ProjectData) {
 
   return turbine_tcv;
 }
-
 
 // Sums the revenues.
 export function sumRevenueStreams(
@@ -101,8 +98,6 @@ export function calculateGrossTotal(values: number[]): number {
     return values.reduce((acc, val) => acc + val, 0);
 }
 
-
-
 // Main tax results calculations for each unit/jurisdiction.
 export function calculateMichiganTaxResults(
     projectData: ProjectData,
@@ -111,9 +106,7 @@ export function calculateMichiganTaxResults(
     const original_cost = projectData.original_cost_pre_interface ?? 0;
     const discount_rate = projectData.annual_discount_rate ?? 0.05;
     const turbine_tcv = calculateTurbineTCV(projectData);
-
-    const expected_years = projectData.expected_useful_life ?? 30;
-
+    const expected_years = projectData.expected_useful_life ?? 30; // Update if default lifespan changes.
 
     const county_allocated = generateIPPYearlyRevenue(
         projectData.county_allocated ?? 0,
@@ -149,9 +142,7 @@ export function calculateMichiganTaxResults(
     const county_npv = calculateNPV(discount_rate, total_county_per_year);
     const county_npv_per_year = calculateYearlyNPV(discount_rate, total_county_per_year);
 
-  
     // ========================= Local Unit ======================== //
-
     const local_unit_allocated = generateIPPYearlyRevenue(
         projectData.lu_allocated ?? 0,
         projectData.original_cost_pre_interface ?? 0,
@@ -188,7 +179,6 @@ export function calculateMichiganTaxResults(
 
 
     // ========================= School District ======================== //
-
     const sd_hold_harmless = generateIPPYearlyRevenue(
         projectData.sd_hold_harmless ?? 0,
         projectData.original_cost_pre_interface ?? 0,
@@ -213,7 +203,6 @@ export function calculateMichiganTaxResults(
         expected_years,
     );
 
-
     const sd_recreational = generateIPPYearlyRevenue(
         projectData.sd_recreational ?? 0,
         projectData.original_cost_pre_interface ?? 0,
@@ -221,7 +210,6 @@ export function calculateMichiganTaxResults(
         multiplicationFactors,
         expected_years,
     );
-
 
     const total_sd_per_year = sumRevenueStreams([
         sd_hold_harmless.map(x => x.revenue),
@@ -236,7 +224,6 @@ export function calculateMichiganTaxResults(
 
 
     // ========================= Intermediate School District ======================== //
-
     const int_sd_allocated = generateIPPYearlyRevenue(
         projectData.isd_allocated ?? 0,
         projectData.original_cost_pre_interface ?? 0,
@@ -261,7 +248,6 @@ export function calculateMichiganTaxResults(
         expected_years
     );
 
-
     const int_sd_debt = generateIPPYearlyRevenue(
         projectData.isd_debt ?? 0,
         projectData.original_cost_pre_interface ?? 0,
@@ -278,7 +264,6 @@ export function calculateMichiganTaxResults(
         expected_years
     );
 
-
     const total_isd_per_year = sumRevenueStreams([
         int_sd_allocated.map(x => x.revenue),
         int_sd_vocational.map(x => x.revenue),
@@ -293,7 +278,6 @@ export function calculateMichiganTaxResults(
 
 
     // ========================= Community College ======================== //
-
     const comm_college_operating = generateIPPYearlyRevenue(
         projectData.cc_operating ?? 0,
         projectData.original_cost_pre_interface ?? 0,
@@ -310,7 +294,6 @@ export function calculateMichiganTaxResults(
         expected_years
     );
 
-
     const total_cc_per_year = sumRevenueStreams([
         comm_college_operating.map(x => x.revenue),
         comm_college_debt.map(x => x.revenue),
@@ -320,9 +303,7 @@ export function calculateMichiganTaxResults(
     const comm_college_npv = calculateNPV(discount_rate, total_cc_per_year);
     const comm_college_npv_per_year = calculateYearlyNPV(discount_rate, total_cc_per_year);
 
-
     // ========================= Public Authorities ======================== //
-
     const pa = generateIPPYearlyRevenue(
         projectData.part_unit_auth ?? 0,
         projectData.original_cost_pre_interface ?? 0,
@@ -339,7 +320,6 @@ export function calculateMichiganTaxResults(
         expected_years
     );
 
-
     const total_pa_per_year = sumRevenueStreams([
         pa.map(x => x.revenue),
         pa_debt.map(x => x.revenue),
@@ -349,9 +329,7 @@ export function calculateMichiganTaxResults(
     const pa_npv = calculateNPV(discount_rate, total_pa_per_year);
     const pa_npv_per_year = calculateYearlyNPV(discount_rate, total_pa_per_year);
 
-
     // ========================= Village ======================== //
-
     const vill_allocated = generateIPPYearlyRevenue(
         projectData.village_allocated ?? 0,
         projectData.original_cost_pre_interface ?? 0,
@@ -392,7 +370,6 @@ export function calculateMichiganTaxResults(
         expected_years,
     );
 
-
     const total_village_per_year = sumRevenueStreams([
         vill_allocated.map(x => x.revenue),
         vill_extra.map(x => x.revenue),
@@ -405,8 +382,7 @@ export function calculateMichiganTaxResults(
     const village_npv = calculateNPV(discount_rate, total_village_per_year);
     const village_npv_per_year = calculateYearlyNPV(discount_rate, total_village_per_year);
 
-    // ====================== FINAL RETURN ===================== //
-
+    // ====================== RENDER ===================== //
     return {
         county: {
             allocated: county_allocated,

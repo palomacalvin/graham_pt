@@ -7,7 +7,6 @@ import CommunityBenefitsHeader from "@/components/CommunityBenefits";
 
 interface Props {
     projectData?: ProjectData;
-
 }
 
 // For creating 25-year array of results.
@@ -35,7 +34,6 @@ const formatCurrency = (value: number) => {
   }
   return `$${rounded.toLocaleString()}`;
 };
-
 
 // Applies inflation and calculates the NPV and Gross Total values.
 function inflationArray(base: number, years: number, rate: number) {
@@ -71,24 +69,24 @@ export default function WIResults({ projectData }: Props) {
   }
 
   // Hardcoded values.
-  const UTILITY_AID_PER_MW = 5000;
+  const UTILITY_AID_PER_MW = 5000; // Check if update needed yearly.
 
   // Utility aid payment distribution.
     const UTILITY_AID_SPLIT = {
         town: {
-            to_tvc: 2166.67,
-            to_county: 2833.33,
+            to_tvc: 2166.67, // Check if update needed yearly.
+            to_county: 2833.33, // Check if update needed yearly.
         },
         city_village: {
-            to_tvc: 2833.33,
-            to_county: 2166.67,
+            to_tvc: 2833.33, // Check if update needed yearly.
+            to_county: 2166.67, // Check if update needed yearly.
         },
     };
 
     // Conversion charge distribution.
     const CONVERSION_CHARGE_SPLIT = {
-        to_tvc: 0.5,
-        to_county: 0.5,
+        to_tvc: 0.5, // Check if update needed yearly.
+        to_county: 0.5, // Check if update needed yearly.
     };
 
     // Define the conversion charge type.
@@ -102,7 +100,6 @@ export default function WIResults({ projectData }: Props) {
 
     // Get the conversion charge rate based on acreage.
     const conversion_charge_rate = getConversionChargeRate(projectData);
-
 
     // Variables for storing calculation information.
     const project_size = projectData.nameplate_capacity;
@@ -125,9 +122,9 @@ export default function WIResults({ projectData }: Props) {
 
     const conversion_charge_to_tvc = total_conversion_charge * CONVERSION_CHARGE_SPLIT.to_tvc;
     const conversion_charge_to_county = total_conversion_charge * CONVERSION_CHARGE_SPLIT.to_county;
-    console.log("HELLO check here:");
-    console.log(conversion_charge_to_county);
-    
+    // console.log("check here:");
+    // console.log(conversion_charge_to_county);
+
     const selected_grade = Number(projectData.selected_grade);
 
     const getAgUseValue = (projectData: ProjectData) => {
@@ -163,16 +160,13 @@ export default function WIResults({ projectData }: Props) {
 
     // Formatting string.
     const format$ = (value: number) => `$${Math.round(value)}`;
-
     const YEARS = projectData.expected_useful_life || 30;
 
     const base_conversion_charge =
       acres_converted * conversion_charge_rate;
 
     const use_value_ag = getAgUseValue(projectData);
-
     const converted_acres = acres_converted;
-
     const totalToSchool = Number(projectData.school_tax);
     const totalToCollege = Number(projectData.college_tax) * converted_acres / acres_converted;
 
@@ -193,10 +187,10 @@ export default function WIResults({ projectData }: Props) {
       projectData.inflation_rate
     );
 
-    console.log("WISCONSIN INFLATION")
-    console.log("inflation rate", projectData.inflation_rate);
-    console.log("use value ag", use_value_ag);
-    console.log("inflated_reduction_array", inflated_reduction_array);
+    // console.log("WISCONSIN INFLATION")
+    // console.log("inflation rate", projectData.inflation_rate);
+    // console.log("use value ag", use_value_ag);
+    // console.log("inflated_reduction_array", inflated_reduction_array);
 
     // Net cash flow array (total).
     const net_cash_flows = utility_aid_array.map((val, i) =>
@@ -216,8 +210,8 @@ export default function WIResults({ projectData }: Props) {
         (i === 0 ? conversion_charge_to_tvc : 0)
     );
 
-    console.log("County cash flows:", county_cash_flows);
-    console.log("TVC cash flows:", tvc_cash_flows);
+    // console.log("County cash flows:", county_cash_flows);
+    // console.log("TVC cash flows:", tvc_cash_flows);
 
     const school_cash_flows = inflated_reduction_array.map(
       (val) => -val * school_pct
@@ -301,7 +295,7 @@ export default function WIResults({ projectData }: Props) {
 
     const year_one = yearlyResults[0];
 
-    console.log("other pct", other_pct);
+    // console.log("other pct", other_pct);
 
     const over30Acres = Number(projectData.over_30_acres);
     const grade1 = Number(projectData.grade_1);
@@ -315,7 +309,7 @@ export default function WIResults({ projectData }: Props) {
     const CurrencyCell = ({ value }: { value: number }) => {
       const isNegative = value < 0;
       const isZero = Math.round(value) === 0;
-    
+
       return (
         <span style={{ color: isNegative ? "red" : "inherit" }}>
           {isNegative && !isZero
@@ -324,7 +318,6 @@ export default function WIResults({ projectData }: Props) {
         </span>
       );
     };
-
 
   return (
     <div>
@@ -552,32 +545,28 @@ export default function WIResults({ projectData }: Props) {
 
           <tbody>
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/roadway-maintenance.png" alt="Vector graphic of a roadway."></img></td>
                   <td>Roadway Maintenance</td>
                   <td>County</td>
-                  <td>~$3,308 per mile</td>
-                  <td>
-                      ~{Math.round((npv_county) / 3308)} miles
-                  </td>
+                  <td>~$3,308 per mile</td> {/* Update Yearly */}
+                  <td>~{Math.round((npv_county) / 3308)} miles</td> {/* Update Yearly */}
               </tr>
 
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/firefighter.png" alt="Vector graphic of a firefighter"></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/firefighter.png" alt="Vector graphic of a firefighter"></img></td>
                   <td>Firefighters</td>
                   <td>City/Township</td>
-                  <td>~$68,421 per annual salary</td>
-                  <td>~{Math.round((npv_tvc) / 68421)} FTE (full-time employee) annual salaries</td>
+                  <td>~$68,421 per annual salary</td> {/* Update Yearly */}
+                  <td>~{Math.round((npv_tvc) / 68421)} FTE (full-time employee) annual salaries</td> {/* Update Yearly */}
               </tr>
 
               <tr>
-                  <td style={{ minWidth: "100px", maxWidth: "200px" }}><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a fire truck"></img></td>
+                  <td className="com-benefits-table-logo"><img src="/photos-logos/fire-truck.png" alt="Vector graphic of a fire truck"></img></td>
                   <td>Fire Trucks</td>
                   <td>City/Township</td>
-                  <td>~$1,800,000 per unit</td>
-                  <td>~{Math.round((npv_tvc) / 1800000)} fire truck(s)</td>
+                  <td>~$1,800,000 per unit</td> {/* Update Yearly */}
+                  <td>~{Math.round((npv_tvc) / 1800000)} fire truck(s)</td> {/* Update Yearly */}
               </tr>
-
-
           </tbody>
       </table>
 

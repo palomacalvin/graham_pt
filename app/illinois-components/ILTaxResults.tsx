@@ -103,10 +103,10 @@ export default function ILTaxResults({ projectData, rows, taxUnits }: ILTaxResul
     const totalNetYear1 = taxImpactRows.reduce((sum, u) => sum + u.netImpactYear1, 0);
     const totalProjectYear1 = taxImpactRows.reduce((s, u) => s + u.projectTaxYear1, 0);
     const totalFarmlandYear1 = taxImpactRows.reduce((s, u) => s + u.farmlandTaxYear1, 0);
-    
+
     // Get the NPV value for units for Community Benefits calculation.
     const countyNPV = taxImpactRows.find(u => u.label === "County")?.npvLifetime || 0;
-    const townshipNPV = taxImpactRows.find(u => u.label === "Township")?.npvLifetime || 0;    
+    const townshipNPV = taxImpactRows.find(u => u.label === "Township")?.npvLifetime || 0;
     const schoolNPV = taxImpactRows.find(u => u.label === "School District")?.npvLifetime || 0;
 
   return (

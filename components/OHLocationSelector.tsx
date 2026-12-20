@@ -89,13 +89,11 @@ export default function LocationSelector({
 
       if (!selectedCounty) return;
 
-  
       const districtInfo = allDistricts.find(
         (d) => 
           String(d.taxing_district_number).trim() === selectedId &&
           d.county_name?.toLowerCase() === selectedCounty.toLowerCase()
       );
-
 
       const componentUnits = taxDataRef.current.filter(
         (unit) => 
@@ -132,12 +130,11 @@ export default function LocationSelector({
 
     const countyLandInfo = cauvData.find(
       c => c.county_name?.toLowerCase() === selectedCounty?.toLowerCase());
-        
+
       if (countyLandInfo) {
         const val = countyLandInfo.avg_market_value_by_total_acres || countyLandInfo.avg_land_market_value;
         const cauv_val = countyLandInfo.cauv_100_percent_valuation_total_acres || countyLandInfo.cauv_100_percent_valuation_total_acres;
 
-    
       setProjectData(prev => ({
         ...prev,
         avg_land_market_value: Number(val) || 0,
@@ -154,7 +151,7 @@ export default function LocationSelector({
 
   // Determines if the warning should show or not for values that can be manually overridden.
   const officialInfo = getDefaultData();
-  
+
   const isMarketValueOverridden =
     officialInfo &&
     projectData.avg_land_market_value !==

@@ -1,5 +1,3 @@
-// utils/classifyJurisdiction.ts
-
 export type BenefitCategory = "county" | "school" | "township" | "other";
 
 export function classifyUnit(name: string): BenefitCategory {

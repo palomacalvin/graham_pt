@@ -44,16 +44,16 @@ export default function ProjectForm() {
     selected_grade: 1,
     number_of_turbines: 70,
 
-    land_area: 700,
-    inflation_rate: 0.027,
-    discount_rate: 0.03,
-    nameplate_capacity: 100,
-    expected_useful_life: 30,
+    land_area: 700, // Update if project default assumptions change.
+    inflation_rate: 0.027, // Update yearly.
+    discount_rate: 0.03, // Check if update needed yearly.
+    nameplate_capacity: 100, // Update if project default assumptions change.
+    expected_useful_life: 30, // Update if project default assumptions change.
   });
 
   const [userEditedLandValue, setUserEditedLandValue] = useState(false);
 
-  // Handle input changes
+  // Handle input changes.
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
 
@@ -103,7 +103,7 @@ export default function ProjectForm() {
     <div>
       <Navbar />
 
-      <div style={{ marginLeft: "1.5rem", marginTop: "2rem" }}>
+      <div className="additional-header-spacing">
           <h1 className="page-main-title">Wisconsin Wind & Solar Renewable Energy Tax Impacts Calculator</h1>
       </div>
 
@@ -112,7 +112,7 @@ export default function ProjectForm() {
 
       <div style={{ margin: "3rem", marginTop: "0" }}>
         <form onSubmit={handleSubmit}>
-          {/* Project Selections / User Inputs */}
+
           <WIUserSelections
             projectData={projectData}
             handleChange={handleChange}

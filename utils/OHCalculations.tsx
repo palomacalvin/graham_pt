@@ -1,12 +1,11 @@
 import { ProjectData } from "@/types/OHProject";
 
-const OH_ASSESSMENT_RATIO = 0.35; // 35% standard for Ohio Real Property.
+const OH_ASSESSMENT_RATIO = 0.35; // 35% standard for Ohio Real Property. Check if update needed yearly.
 
 export interface OHYearlyResult {
   year: number;
   revenue: number;
 }
-
 
 export interface OHCalculationResult {
   name: string;
@@ -24,22 +23,22 @@ const OH_DEPRECIATION_SCHEDULE = [
   1.0, 0.983, 0.95, 0.917, 0.883, 0.85, 0.817, 0.783, 0.717, 0.683, 
   0.65, 0.617, 0.583, 0.55, 0.517, 0.483, 0.45, 0.417, 0.383, 0.35, 
   0.317, 0.298, 0.28, 0.261, 0.243, 0.224, 0.206, 0.187, 0.169, 0.15, 0.15
-];
+]; // Check if update needed yearly.
 
 const getMandatoryPaymentRate = (type: string, level: string): number => {
   if (type === "Wind") {
     switch (level) {
       case "less_than_50": return 0;
-      case "from_50_to_59": return 8000;
-      case "from_60_to_69": return 7000;
-      case "from_70_to_74": return 7000;
-      case "more_than_75": return 6000;
-      default: return 7000;
+      case "from_50_to_59": return 8000; // Check if update needed yearly.
+      case "from_60_to_69": return 7000; // Check if update needed yearly.
+      case "from_70_to_74": return 7000; // Check if update needed yearly.
+      case "more_than_75": return 6000; // Check if update needed yearly.
+      default: return 7000; // Check if update needed yearly.
     }
   } else {
     switch (level) {
-      case "more_than_75": return 7000;
-      case "from_70_to_74": return 7000;
+      case "more_than_75": return 7000; // Check if update needed yearly.
+      case "from_70_to_74": return 7000; // Check if update needed yearly.
       default: return 0;
     }
   }
@@ -57,9 +56,9 @@ export function calculateOHRevenue(projectData: ProjectData): OHCalculationResul
     user_specified_project_status,
     project_type,
 
-    expected_useful_life = 30,
-    inflation_rate = 0.025,
-    discount_rate = 0.03,
+    expected_useful_life = 30, // Update if default lifespan changes.
+    inflation_rate = 0.025, // Update yearly.
+    discount_rate = 0.03, // Check if update needed yearly.
     pct_employed_construction_workers = "from_70_to_74"
   } = projectData;
 
@@ -68,7 +67,6 @@ export function calculateOHRevenue(projectData: ProjectData): OHCalculationResul
 
   // Gets the market value from the type file (default or user-specified).
   const marketValuePerAcre = avg_land_market_value || 0;
-
   const MANDATORY_PAYMENT_RATE = getMandatoryPaymentRate(project_type, pct_employed_construction_workers)
   const totalMandatoryPayment = (nameplate_capacity || 0) * MANDATORY_PAYMENT_RATE;
   const totalGrossRateSum = jurisdictions.reduce((sum, unit) => sum + Number(unit.gross_tax_rate || 0), 0);
@@ -101,20 +99,19 @@ export function calculateOHRevenue(projectData: ProjectData): OHCalculationResul
     else {
       landRevenue = (marketValuePerAcre * land_area) * OH_ASSESSMENT_RATIO * classIIRate;
     }
-    
+
     // Equipment revenue.
     const grossRate = (unit.gross_tax_rate || 0) / 1000;
-    const totalEquipmentValue = projectData.calculated_valuation || 0; // Also needs assessed value default capability?
+    const totalEquipmentValue = projectData.calculated_valuation || 0;
 
-    // Production Equipment Value - helper for equipment revenue calculations.
     // These default values are the same for both wind and solar, so it is generalized.
-    const productionAssessedValue = totalEquipmentValue * 0.9;
-    const productionTaxableValue = productionAssessedValue * 0.24;
+    const productionAssessedValue = totalEquipmentValue * 0.9; // Check if update needed yearly.
+    const productionTaxableValue = productionAssessedValue * 0.24; // Check if update needed yearly.
 
     // Other Equipment Value.
     // Same as above; this is generalized to both wind and solar.
-    const otherAssessedValue = totalEquipmentValue * 0.1;
-    const otherTaxableValue = otherAssessedValue * 0.85;
+    const otherAssessedValue = totalEquipmentValue * 0.1; // Check if update needed yearly.
+    const otherTaxableValue = otherAssessedValue * 0.85; // Check if update needed yearly.
 
     // Total Equipment Tax Revenue.
     const totalEquipmentRevenue = (productionTaxableValue + otherTaxableValue) * grossRate;
@@ -156,10 +153,8 @@ export function calculateOHRevenue(projectData: ProjectData): OHCalculationResul
           : 0.15;
 
           const depreciatedEquipmentRevenue = totalEquipmentRevenue * depreciationFactor;
-
           netYearlyRevenue = depreciatedEquipmentRevenue + (inflatedLand - inflatedFarmland);
       }
-
       yearlyCashFlows.push(netYearlyRevenue);
     }
 

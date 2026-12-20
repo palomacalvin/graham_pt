@@ -1,9 +1,9 @@
 import { ProjectData } from "@/types/MNSolarProject";
 
 export function getProductionRate(nameplateCapacity: number): number {
-  if (nameplateCapacity < 1) return 0;
-  if (nameplateCapacity >= 1) return 1.2;
-  return 0;
+  if (nameplateCapacity < 1) return 0; // Check if update needed yearly.
+  if (nameplateCapacity >= 1) return 1.2; // Check if update needed yearly.
+  return 0; // Check if update needed yearly.
 }
 
 export function getAnnualEnergyMWh(projectData: ProjectData): number {

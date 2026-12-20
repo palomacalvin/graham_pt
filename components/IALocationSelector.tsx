@@ -31,7 +31,6 @@ export interface SchoolDistrict {
 
 interface Props {
   stateName: string;
-
   onSelectCounty?: (county: County | null) => void;
   onSelectSchoolDistrict?: (SchoolDistrict: SchoolDistrict | null) => void;
 
@@ -47,7 +46,7 @@ export default function LocationSelector({
   const [selectedCounty, setSelectedCounty] = useState<County | null>(null);
   const [selectedSchoolDistrict, setSelectedSchoolDistrict] = useState<SchoolDistrict | null>(null);
 
-  // Fetch counties
+  // Fetch counties.
   useEffect(() => {
     fetch(`/api/iowa/county_tax_data?state=${stateName}`)
       .then((res) => res.json())
@@ -111,10 +110,8 @@ export default function LocationSelector({
         </select>
         <p className="required">Required</p>
       </div>
-      
 
       <div>
-
       {/* County Select */}
       <div>
         <select

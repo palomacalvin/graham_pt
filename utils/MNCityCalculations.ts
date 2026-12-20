@@ -2,9 +2,9 @@ import { ProjectData } from "@/types/MNproject";
 
 export function getProductionRate(nameplateCapacity: number): number {
   if (nameplateCapacity < 0) return 0;
-  if (nameplateCapacity < 2) return 1.2;
-  if (nameplateCapacity >= 2 && nameplateCapacity <= 12) return 3.6;
-  return 12.0;
+  if (nameplateCapacity < 2) return 1.2; // Check if update needed yearly.
+  if (nameplateCapacity >= 2 && nameplateCapacity <= 12) return 3.6; // Check if update needed yearly.
+  return 12.0; // Check if update needed yearly.
 }
 
 export function getAnnualEnergyMWh(projectData: ProjectData): number {
@@ -16,7 +16,6 @@ export function getAnnualEnergyMWh(projectData: ProjectData): number {
 
   return projectData.nameplateCapacity * capacityFactor * HOURS_PER_YEAR;
 }
-
 
 export function calculateCityRealPropertyTax(
   landArea: number,
@@ -49,7 +48,6 @@ export function calculateCityRealPropertyTax(
   }
 
   let calculatedValue = landArea * landValuePerAcre * chosenRate;
-
   return landArea * landValuePerAcre * chosenRate;
 }
 

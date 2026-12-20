@@ -4,7 +4,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
 
-
 export default function WIHome() {
   const router = useRouter();
 
@@ -18,13 +17,13 @@ export default function WIHome() {
 
       <main className="landing-container">
 
-        <div className="intro-header-block" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div className="intro-header-block intro-header-block-text">
           
           <h1 className="page-main-title">Wisconsin</h1>
             <img
               src="/photos-logos/EPCstacked.png"
               alt="EPC Logo"
-              style={{ maxWidth: "40vh", height: "auto", padding: "2rem" }}
+              className="epc-logo"
             />
         </div>
 

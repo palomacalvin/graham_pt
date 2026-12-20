@@ -64,8 +64,6 @@ export interface ProjectData {
     auto_calculate_costs: boolean;
     auto_calculate_acreage?: boolean;
     real_property_taxable_value_change?: number;
-
-
 }
 
 

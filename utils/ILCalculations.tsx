@@ -32,29 +32,21 @@ export function generateNetAssessedValues(
     const age = i + 1;
     const year = startYear + i;
 
-    
-
-    // Apply inflation starting from the second year.
+    // Apply inflation.
     if (i > 0) {
-      // currentTrendingFactor = Number((currentTrendingFactor * (1 + selectedInflationRate)));
-      // currentFarmlandEAV = currentFarmlandEAV * (1 + selectedInflationRate);
-
-      // const currentTrendingFactor = countyTrendingFactor * Math.pow(1 + selectedInflationRate, i);
-      // const currentFarmlandEAV = countyFarmlandValue * Math.pow(1 + selectedInflationRate, i);
-
       currentTrendingFactor = currentTrendingFactor * (1 + selectedInflationRate);
       currentFarmlandEAV = currentFarmlandEAV * (1 + selectedInflationRate);
     }
 
     // Project related calculations (see net assessed value tab).
-    const depreciationFactor = Math.min(0.04 * age, 0.70);
+    const depreciationFactor = Math.min(0.04 * age, 0.70); // Check if update needed yearly.
     const trendedCost = baseCost * currentTrendingFactor;
     const depreciation = trendedCost * depreciationFactor;
     const fcv = trendedCost - depreciation;
-    const assessedValue = fcv * 1/3;
+    const assessedValue = fcv * 1/3; // Check if update needed yearly.
     const totalFarmlandAssessedValue = currentFarmlandEAV * landArea;
 
-    if (i === 0) { // Check Year 1
+    if (i === 0) {
       console.table({
         "Step": ["Trending Factor", "Trended Cost", "Depreciation", "FCV", "Assessed Value"],
         "JS Value": [currentTrendingFactor, trendedCost, depreciation, fcv, assessedValue]

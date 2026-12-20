@@ -26,10 +26,8 @@ export interface ProjectData {
     num_miles_101_to_150: number;
     num_miles_151_to_300: number;
     more_than_300: number;
-
     delivery_tax_rate_per_kwh?: number;
     school_total_rate: number;
-
 }
 
 export interface IowaAgValueCounty {

@@ -99,7 +99,7 @@ export default function INTaxResults({
   }
 
   // Default 10 year schedule.
-  const standard10YearPayableSchedule = [0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 0.95];
+  const standard10YearPayableSchedule = [0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 0.95]; // May update in the future.
 
   // Get the cash flows from INCalculations.tsx (with and without abatement).
   const getEffectiveCashFlows = (j: JurisdictionRow): number[] => {

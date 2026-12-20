@@ -15,7 +15,6 @@ export interface County {
   // Solar fetching.
   solar_estimated_capacity_factor?: number;
   avg_solar_irradiance?: number;
-
 }
 
 interface City {
@@ -53,7 +52,7 @@ export default function LocationSelector({
 
   const [schoolDistricts, setSchoolDistricts] = useState<SchoolDistrict[]>([]);
   const [selectedSchoolDistrict, setSelectedSchoolDistrict] =
-  
+
   useState<SchoolDistrict | null>(null);
 
   // Fetch counties.
@@ -64,7 +63,7 @@ export default function LocationSelector({
       .catch((err) => console.error("Error fetching counties:", err));
   }, [stateName]);
 
-  // Fetch cities for county.
+  // Fetch cities for selected county.
   useEffect(() => {
     if (!selectedCounty) {
       setCities([]);
@@ -79,7 +78,7 @@ export default function LocationSelector({
   }, [selectedCounty, selectedSchoolDistrict, selectedCity]);
 
 
-  // Fetch school districts for county.
+  // Fetch school districts for selected county.
   useEffect(() => {
     if (!selectedCounty) {
       setSchoolDistricts([]);

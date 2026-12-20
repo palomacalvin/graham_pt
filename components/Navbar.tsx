@@ -14,7 +14,7 @@ const navLinks = [
 
 const calculatorLinks = [
   { href: '/illinois', label: 'Illinois' },
-  { href: '/indiana', label: 'Indiana [TBA]' },
+  { href: '/indiana', label: 'Indiana' },
   { href: '/iowa', label: 'Iowa' },
   { href: '/michigan', label: 'Michigan' },
   { href: '/minnesota', label: 'Minnesota' },

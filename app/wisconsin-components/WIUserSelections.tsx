@@ -7,7 +7,6 @@ import { useState } from "react";
 import { useEffect } from "react";
 import AllFieldsRequired from "@/components/AllFieldsRequired";
 
-
 interface Props {
   projectData: ProjectData;
   handleChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
@@ -15,7 +14,7 @@ interface Props {
   onSelectCounty?: (county: County | null) => void
 }
 
-const MAX_USEFUL_LIFE = 35;
+const MAX_USEFUL_LIFE = 35; // Update if default assumptions change.
 
 export default function WIUserSelections({
   projectData,
@@ -27,8 +26,8 @@ export default function WIUserSelections({
     const discount = (projectData.discount_rate ?? 0) * 100;
 
     const DEFAULT_PROJECT_DETAILS = {
-      inflation_rate: 0.027,
-      discount_rate: 0.03,
+      inflation_rate: 0.027, // Update yearly.
+      discount_rate: 0.03, // Check if update needed yearly.
       auto_calculate_costs: true,
     };
 
@@ -59,10 +58,9 @@ export default function WIUserSelections({
 
         setProjectData(prev => ({
             ...prev,
-            land_area: prev.nameplate_capacity * 7
+            land_area: prev.nameplate_capacity * 7 // Update multiplier if default assumptions change.
         }));
     }, [projectData.nameplate_capacity, projectData.project_type, userEditedSolarRelation]);
-    
 
   return (
     <>
@@ -138,7 +136,7 @@ export default function WIUserSelections({
                                 const newCapacity = Number(e.target.value);
 
                                 setProjectData(prev => {
-                                    const expectedAcreage = newCapacity * 7;
+                                    const expectedAcreage = newCapacity * 7; // Update multiplier if default assumptions change.
 
                                     return {
                                     ...prev,
@@ -150,7 +148,7 @@ export default function WIUserSelections({
                             className="basicInputBox"
                         />
                     </label>
-            
+
                     <label className="inputWithInfo">
                         Fenceline Acres:
                         <input
@@ -196,7 +194,7 @@ export default function WIUserSelections({
                             setUserEditedSolarRelation(false);
                             setProjectData(prev => ({
                             ...prev,
-                            land_area: prev.nameplate_capacity * 7
+                            land_area: prev.nameplate_capacity * 7 // Update multiplier if default assumptions change.
                             }));
                         }}
                         className="inPageButton"
@@ -290,9 +288,9 @@ export default function WIUserSelections({
 
                         setProjectData(prev => ({
                         ...prev,
-                        nameplate_capacity: 100,
-                        number_of_turbines: 50,
-                        land_area: 50, // 1 turbine per acre
+                        nameplate_capacity: 100, // Update if default assumptions change.
+                        number_of_turbines: 50, // Update if default assumptions change.
+                        land_area: 50, // Update if default assumptions change.
                         }));
                     }}
                     className="inPageButton"
@@ -363,7 +361,7 @@ export default function WIUserSelections({
                         The default multiplier translates to a 2.7% average annual inflation rate. 
                         Users can override this default number and enter their own estimated 
                         average annual inflation rate multiplier if they prefer.
-                    </div>
+                    </div> {/* Update text if inflation rate changes */}
                 </div>
             </div>
         </label>
@@ -390,7 +388,7 @@ export default function WIUserSelections({
                         <a style={{ textDecoration: "underline" }} target="_blank" href="https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.85-3273-38.pdf">FEMP guidelines for analyzing renewable energy projects for federal agencies</a>.
                         Users can override this default rate and enter their own estimated 
                         discount rate if they prefer.
-                    </div>
+                    </div> {/* Update text if discount rate changes */}
                 </div>
             </div>
             </label>
@@ -415,7 +413,7 @@ export default function WIUserSelections({
                         step="1"
                         min={1}
                         max={MAX_USEFUL_LIFE}
-                        value={projectData.expected_useful_life ?? 30}
+                        value={projectData.expected_useful_life ?? 30} // Update if default lifespan changes.
                     onChange={(e) => {
                         let value = parseInt(e.target.value, 10) || 1;
 
@@ -434,13 +432,11 @@ export default function WIUserSelections({
                         <img src="/photos-logos/information-bubble.svg" alt="Vector graphic information bubble"></img>
                         <div className="infoBubble">
                             Note: This calculator can only calculate revenues up to 35 years.
-                        </div>
+                        </div> {/* Update if the the maximum lifespan changes. */}
                     </div>
                 </div>
             </label>
         </section>
-
     </>
-    
   );
 }

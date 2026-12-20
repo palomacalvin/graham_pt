@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 
 export interface County {
   county_name: string;
-
-  // Other data.
   region: string;
   county_avg_for_total_district_tax_rate: number;
   regional_avg_for_market_value_of_ag_land: number;
@@ -23,7 +21,7 @@ export default function LocationSelector({
   const [counties, setCounties] = useState<County[]>([]);
   const [selectedCounty, setSelectedCounty] = useState<County | null>(null);
 
-  // Fetch counties
+  // Fetch counties.
   useEffect(() => {
     fetch(`/api/nebraska/nebraska_county_level_data?state=${stateName}`)
       .then((res) => res.json())
@@ -43,7 +41,6 @@ export default function LocationSelector({
         setCounties([]);
       });
   }, [stateName]);
-
 
   return (
     <div>

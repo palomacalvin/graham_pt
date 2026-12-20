@@ -10,9 +10,7 @@ export interface County {
 
 interface Props {
   stateName: string;
-
   onSelectCounty?: (county: County | null) => void;
-
 }
 
 export default function LocationSelector({
@@ -22,7 +20,7 @@ export default function LocationSelector({
   const [counties, setCounties] = useState<County[]>([]);
   const [selectedCounty, setSelectedCounty] = useState<County | null>(null);
 
-  // Fetch counties
+  // Fetch counties.
   useEffect(() => {
     fetch(`/api/indiana/counties/?state=${stateName}`)
       .then((res) => res.json())
@@ -52,11 +50,9 @@ export default function LocationSelector({
           value={selectedCounty?.county_name || ""}
           onChange={(e) => {
             console.log("County select changed:", e.target.value);
-
             const countyObj = counties.find(c => c.county_name === e.target.value) || null;
             setSelectedCounty(countyObj);
             onSelectCounty?.(countyObj);
-
           }}
           className="basicDropdown"
         >

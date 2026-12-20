@@ -27,7 +27,6 @@ export interface ProjectData {
   is_public_power: string;
   pilot_value: number;
   is_using_avg: string;
-
 }
 
 

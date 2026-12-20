@@ -80,7 +80,7 @@ export default function LocationSelector({ onSelectLocation }: Props) {
     const units = allLocations.filter(l => l.county_name === selectedCounty);
     const map = new Map<string, { name: string; isCity: boolean }>();
     units.forEach(l => {
-      const isCity = l.city === true; // normalize
+      const isCity = l.city === true;
       const key = `${l.local_unit_name}__${isCity}`;
       if (!map.has(key)) map.set(key, { name: l.local_unit_name, isCity });
     });
@@ -140,7 +140,6 @@ export default function LocationSelector({ onSelectLocation }: Props) {
     onSelectLocation?.(loc);
   }, [allLocations, selectedCounty, selectedUnit, selectedVillage, selectedSchool, onSelectLocation]);
 
-
   return (
     <div>
       {/* County */}
@@ -192,7 +191,6 @@ export default function LocationSelector({ onSelectLocation }: Props) {
           </select>
         <div className="required">Required</div>
       </div>
-
 
       {/* Village */}
       {villages.length > 0 && (

@@ -4,16 +4,12 @@ import { useEffect, useState } from "react";
 
 export interface County {
   county_name: string;
-
-  // Soil productivity.
   avg_soil_productivity_index: number;
 }
 
 interface Props {
   stateName: string;
-
   onSelectCounty?: (county: County | null) => void;
-
 }
 
 export default function LocationSelector({
@@ -23,7 +19,7 @@ export default function LocationSelector({
   const [counties, setCounties] = useState<County[]>([]);
   const [selectedCounty, setSelectedCounty] = useState<County | null>(null);
 
-  // Fetch counties
+  // Fetch counties.
   useEffect(() => {
     fetch(`/api/illinois/avg_soil_productivity?state=${stateName}`)
       .then((res) => res.json())
@@ -46,7 +42,6 @@ export default function LocationSelector({
 
   return (
     <div className="w-full max-w-xs space-y-4">
-
       {/* County Select */}
       <div>
         <select

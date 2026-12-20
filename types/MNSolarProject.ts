@@ -48,7 +48,7 @@ export interface ProjectData {
     nonHomestead: number;
     commercial: number;
   }
-  
+
   taxRatesCity?: {
     homestead: number;
     nonHomestead: number;

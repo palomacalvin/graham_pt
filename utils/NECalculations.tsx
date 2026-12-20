@@ -22,18 +22,16 @@ export interface NECalculationResult {
   npvTotal: number;
 }
 
-// Static values. This section will need to be updated and rebuilt
-// if there are changes over time.
 const REGIONAL_MARKET_VALUES: Record<string, number> = {
-  "Central": 4340,
-  "East": 9435,
-  "North": 1545,
-  "Northeast": 8305,
-  "Northwest": 965,
-  "South": 4990,
-  "Southeast": 7170,
-  "Southwest": 2045,
-  "Statewide": 4849,
+  "Central": 4340, // Update yearly.
+  "East": 9435, // Update yearly.
+  "North": 1545, // Update yearly.
+  "Northeast": 8305, // Update yearly.
+  "Northwest": 965, // Update yearly.
+  "South": 4990, // Update yearly.
+  "Southeast": 7170, // Update yearly.
+  "Southwest": 2045, // Update yearly.
+  "Statewide": 4849, // Update yearly.
 };
 
 export function calculateProportionalRates(taxUnits: TaxUnit[]) {
@@ -99,16 +97,10 @@ export function calculateNEResults(
   const rawMonth = String(projectData.project_start_month || "1");
   const selectedMonthName = monthMap[rawMonth] || "January";
   const selectedDay = projectData.project_start_day || 1;
-
   const lookupKey = `${selectedMonthName}-${selectedDay}`;
-
   const dateValue = PRORATE_LOOKUP[lookupKey] || 1;
-
   const prorateValue = dateValue - 1;
-
   const prorateMultiplier = 1 - (prorateValue / 365);
-
-  console.log(`Lookup Key: ${lookupKey} | I3: ${prorateValue} | Multiplier: ${prorateMultiplier}`);
 
   // Capacity Tax Revenue.
   const totalYear1Revenue = totalAnnualRevenueYear2Plus * prorateMultiplier;
@@ -126,27 +118,20 @@ export function calculateNEResults(
 
   const totalLandMarketValue = landMarketValuePerAcre * (projectData.land_area || 0);
 
-  const NON_SCHOOL_BOND_RATE = 0.75;
-  const SCHOOL_BOND_RATE = 0.50;
+  const NON_SCHOOL_BOND_RATE = 0.75; // Check if update needed yearly.
+  const SCHOOL_BOND_RATE = 0.50; // Check if update needed yearly.
 
   // Yearly results section.
-  const inflationRate = projectData.inflation_rate || 0.02;
-  const discountRate = projectData.discount_rate || 0.07;
-  const projectLife = projectData.expected_useful_life || 30;
+  const inflationRate = projectData.inflation_rate || 0.02; // Update yearly.
+  const discountRate = projectData.discount_rate || 0.07; // Check if update needed yearly.
+  const projectLife = projectData.expected_useful_life || 30; // Update if default lifespan changes.
 
   const results: NECalculationResult[] = activeUnits.map((unit) => {
 
     const unitRate = unit.rate || 0;
-
     const totalProjectRate = activeUnits.reduce((sum, u) => sum + (u.rate || 0), 0);
-
     const proportionalTaxRate = totalProjectRate > 0 ? (unit.rate || 0) / totalProjectRate : 0;
-
     const capacityTaxRevenue = proportionalTaxRate * totalYear1Revenue; 
-
-    console.log("TOTALYEAR1REVENUE");
-    console.log(totalYear1Revenue);
-
     const projectRealTaxRevenue = (unitRate / 100) * totalLandMarketValue;
 
     // Previous Farmland Tax Revenue.
@@ -156,17 +141,17 @@ export function calculateNEResults(
 
     const netRealPropertyRevenue = projectRealTaxRevenue - previousFarmlandTaxRevenue;
     const netTaxRevenue = capacityTaxRevenue + netRealPropertyRevenue;
-    
+
     // Yearly array calculations.
     const yearlyCashFlows: number[] = [];
-    
+
     for (let i = 0; i < projectLife; i++) {
       const currentYearCapacity = i === 0
         ? capacityTaxRevenue
         : proportionalTaxRate * totalAnnualRevenueYear2Plus;
 
         const yearRealPropertyNet = (unitRate / 100) * totalLandMarketValue * (1 - assessmentRatio) * Math.pow(1 + inflationRate, i);
-    
+
         yearlyCashFlows.push(currentYearCapacity + yearRealPropertyNet);
     }
 
@@ -189,6 +174,6 @@ export function calculateNEResults(
     };
 });
 
-return results;
+  return results;
 
 }
